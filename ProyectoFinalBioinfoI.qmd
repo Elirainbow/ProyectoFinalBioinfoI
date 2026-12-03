@@ -1,0 +1,79 @@
+---
+title: "Proyecto Final de Bioinformática I"
+author: 
+  - Elizabeth Jiménez Meráz
+  - Fernanda Venegas García
+  - Angel Alonso Garcia Ramirez 
+format:
+  html:
+    toc: true
+    toc-depth: 3
+editor: visual
+date: today
+---
+
+# 1. Pregunta, alcance y datos
+
+## a) Pregunta biológica
+
+## **b) ¿Cómo se relaciona el proyecto con lo que vimos durante el curso?**
+
+## c) Datos:
+
+### Tamaño de los datos: 
+
+### Qué tablas van a procesar en R:
+
+## d) ¿Qué comparación o resumen contesta su pregunta?
+
+## e) Enlace al repositorio: 
+
+<https://github.com/Elirainbow/ProyectoFinalBioinfoI.git>
+
+# 2. Abstract
+
+# 3. Diagrama de flujo
+
+# 4. Docuementación del proceso y resultados por cada parte del análisis
+
+## Parte 1 del análisis: alineamiento de proteínas de humanos.
+
+### ¿Por qué elegimos esta herramienta y parámetros?
+
+### Pasos seguidos (bien documentados):
+
+### ¿El resultado principal contesta la pregunta del criterio 1?
+
+## Parte 2 del análisis: alineamiento de proteínas de vacas.
+
+### ¿Por qué elegimos esta herramienta y parámetros?
+
+### Pasos seguidos (bien documentados):
+
+### ¿El resultado principal contesta la pregunta del criterio 1?
+
+## Parte 3 del análisis: alineamiento de proteínas de humanos contra vacas.  
+
+### ¿Por qué elegimos esta herramienta y parámetros?
+
+### Pasos seguidos (bien documentados):
+
+### ¿El resultado principal contesta la pregunta del criterio 1?
+
+# 5. Discusión
+
+Discusión y referencias
+
+Interpreten: qué significa el resultado para su pregunta, en términos biológicos o del algoritmo.
+
+Limiten las conclusiones a lo que muestran sus datos. La interpretación es descriptiva: no se pide estadística inferencial.
+
+Discutan las limitaciones del análisis y qué harían después.
+
+Si sus datos o su método vienen de un artículo, comparen su resultado con el de ese artículo.
+
+# 6. Referencias: 
+
+Citen la fuente de los datos, el artículo original de los programas o algoritmos centrales que usaron y al menos 2 referencias adicionales de contexto (mínimo 4 en total).
+
+Todas las referencias van al final, con formato mínimo Autor, Año, Revista, DOI, y citadas en el texto donde las mencionan.
