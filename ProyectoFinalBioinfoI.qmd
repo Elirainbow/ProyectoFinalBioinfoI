@@ -16,7 +16,19 @@ date: today
 
 ## a) Pregunta biológica
 
+¿Cómo se diferencían intra e interespecíficamente las proteínas priónicas de Bos taurus y Homo sapiens?
+
+Las proteínas priónicas varían entre especies, mientras que en los individuos de una misma especie, solo ocurren cambios en sustituciones puntuales, lo que forma barreras para las enfermedades y cambios que la proteína priónica pueda generar de una especie a otra.
+
 ## b) ¿Cómo se relaciona el proyecto con lo que vimos durante el curso?
+
+Git: Para llevar el control de las versiones y desarrollo colaborativo del proyecto.
+
+RStudio: Documentar el proceso y resultados del proyecto
+
+Alineamiento de secuencias, Clustal, Mafft: Para comparar las secuencias de proteínas priónicas entre humano-humano, bovino-bovino, humano-bovino
+
+Bases de datos biológicas: Para obtener las secuencias y datos que usamos en el proyecto.
 
 ## c) Datos:
 
@@ -26,13 +38,13 @@ NCBI
 
 PDB
 
-En total se reunieron 7 secuencias, las cuales se encuentran almacenadas en la carpeta /data de este repositorio.
+En total se reunieron 7 secuencias(4 de proteínas priónicas de Bos taurus, 3 de proteínas priónicas de Homo sapiens), las cuales se encuentran almacenadas en la carpeta /data de este repositorio.
 
-### Tamaño de los datos:
+Tamaño de los datos:
 
 Para este proyecto no trabajamos con tablas de datos, por lo que no tenemos un tamaño de estos. Sin embargo, sobre el peso de nuestras secuencias por separado, podemos decir que varían en un rango de 181B - 352B.
 
-### Qué tablas van a procesar en R:
+Qué tablas van a procesar en R:
 
 No procesaremos tablas para este proyecto. Únicamente uniremos las secuencias en archivos determinados para cada uno de los 3 análisis que haremos.
 
@@ -40,17 +52,19 @@ No procesaremos tablas para este proyecto. Únicamente uniremos las secuencias e
 
 Lo que haremos será comparar múltiples secuencias de humanos y bovinos de la siguiente forma:
 
-1.  Humanos vs humanos: 1 secuencia de humano sano y 2 secuencias de humano con enfermedad asociada a priones.
-2.  Bovinos vs bovinos: 4 secuencias de bovinos con enfermedad asociada a priones.
-3.  Bovinos vs humanos: 7 secuencias en total: las utilizadas en los dos análisis anteriores.
+Humanos vs humanos: 1 secuencia de humano sano y 2 secuencias de humano con enfermedad asociada a priones.
 
-## e) Enlace al repositorio:
+Bovinos vs bovinos: 4 secuencias de bovinos con enfermedad asociada a priones.
+
+Bovinos vs humanos: 7 secuencias en total: las utilizadas en los dos análisis anteriores.
+
+<!-- ## e) Enlace al repositorio: -->
 
 <https://github.com/Elirainbow/ProyectoFinalBioinfoI.git>
 
 # 2. Abstract
 
-HEAD Las enfermedades priónicas ocurren cuando la proteína priónica celular (PrPC) adopta una conformación anómala (PrPSc) capaz de propagarse. En humanos pueden ser esporádicas, hereditarias o adquiridas, y en bovinos se describió la variante heredable E211K, análoga a la mutación humana E200K. En este trabajo nos preguntamos cómo se diferencian las proteínas priónicas de *Homo sapiens* y *Bos taurus* entre especies y dentro de cada especie, comparando secuencias de individuos sanos y enfermos. Analizamos siete secuencias de PRNP obtenidas de NCBI y Uniprop (Bos taurus PRNP, ), que alineamos con MAFFT \[versión:7.526 (2024/Apr/26)\] y Clustal Omega \[versión:1.2.4\]. Después evaluamos la concordancia por columna entre ambos alineamientos y describimos su composición con esl-alistat. Los dos métodos produjeron alineamientos casi idénticos, ya que solo una de 264 columnas tuvo una concordancia menor a 0.5. Esa columna corresponde al residuo 92 de la proteína humana, en el límite de la región de octarrepeticiones, una zona que también resulta difícil de alinear en estudios más amplios. La identidad promedio fue de \[X\] %, y las diferencias entre especies se concentraron en \[región\]. Dentro de cada especie, \[describir si aparecen E200K, D178N, M129V o E211K\]. Por el tamaño de la muestra, estos resultados son descriptivos.
+HEAD Las enfermedades priónicas ocurren cuando la proteína priónica celular (PrPC) adopta una conformación anómala (PrPSc) capaz de propagarse. En humanos pueden ser esporádicas, hereditarias o adquiridas, y en bovinos se describió la variante heredable E211K, análoga a la mutación humana E200K. En este trabajo nos preguntamos cómo se diferencian las proteínas priónicas de *Homo sapiens* y *Bos taurus* entre especies y dentro de cada especie, comparando secuencias de individuos sanos y enfermos. Analizamos siete secuencias de PRNP obtenidas de NCBI y Uniprop (Bos taurus PRNP, ), que alineamos con MAFFT \[versión:7.526 (2024/Apr/26)\] y Clustal Omega \[versión:1.2.4\]. Después evaluamos la concordancia por columna entre ambos alineamientos y describimos su composición con esl-alistat. Los dos métodos produjeron alineamientos casi idénticos, ya que solo una de 264 columnas tuvo una concordancia menor a 0.5. Esa columna corresponde al residuo 92 de la proteína humana, en el límite de la región de octarrepeticiones, una zona que también resulta difícil de alinear en estudios más amplios. La identidad promedio intraespie fue de 100 % para Bos taurus, y % para homosapiens; las diferencias entre especies se concentraron en \[región\]. Dentro de cada especie, \[describir si aparecen E200K, D178N, M129V o E211K\]. Por el tamaño de la muestra, estos resultados son descriptivos.
 
 # 3. Diagrama de flujo
 
