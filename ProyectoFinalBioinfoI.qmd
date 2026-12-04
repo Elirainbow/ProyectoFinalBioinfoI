@@ -50,9 +50,7 @@ Lo que haremos será comparar múltiples secuencias de humanos y bovinos de la s
 
 # 2. Abstract
 
-HEAD Las enfermedades priónicas ocurren cuando la proteína priónica celular (PrPC) adopta una conformación anómala (PrPSc) capaz de propagarse. En humanos pueden ser esporádicas, hereditarias o adquiridas, y en bovinos se describió la variante heredable E211K, análoga a la mutación humana E200K. En este trabajo nos preguntamos cómo se diferencian las proteínas priónicas de *Homo sapiens* y *Bos taurus* entre especies y dentro de cada especie, comparando secuencias de individuos sanos y enfermos. Analizamos siete secuencias de PRNP obtenidas de \[base de datos\] (\[accesiones\]), que alineamos con MAFFT \[versión\] y Clustal Omega \[versión\]. Después evaluamos la concordancia por columna entre ambos alineamientos y describimos su composición con esl-alistat. Los dos métodos produjeron alineamientos casi idénticos, ya que solo una de 264 columnas tuvo una concordancia menor a 0.5. Esa columna corresponde al residuo 92 de la proteína humana, en el límite de la región de octarrepeticiones, una zona que también resulta difícil de alinear en estudios más amplios. La identidad promedio fue de \[X\] %, y las diferencias entre especies se concentraron en \[región\]. Dentro de cada especie, \[describir si aparecen E200K, D178N, M129V o E211K\]. Por el tamaño de la muestra, estos resultados son descriptivos.
-
-# 3. Diagrama de flujo
+HEAD Las enfermedades priónicas ocurren cuando la proteína priónica celular (PrPC) adopta una conformación anómala (PrPSc) capaz de propagarse. En humanos pueden ser esporádicas, hereditarias o adquiridas, y en bovinos se describió la variante heredable E211K, análoga a la mutación humana E200K. En este trabajo nos preguntamos cómo se diferencian las proteínas priónicas de *Homo sapiens* y *Bos taurus* entre especies y dentro de cada especie, comparando secuencias de individuos sanos y enfermos. Analizamos siete secuencias de PRNP obtenidas de NCBI y Uniprop (Bos taurus PRNP, ), que alineamos con MAFFT \[versión:7.526 (2024/Apr/26)\] y Clustal Omega \[versión:1.2.4\]. Después evaluamos la concordancia por columna entre ambos alineamientos y describimos su composición con esl-alistat. Los dos métodos produjeron alineamientos casi idénticos, ya que solo una de 264 columnas tuvo una concordancia menor a 0.5. Esa columna corresponde al residuo 92 de la proteína humana, en el límite de la región de octarrepeticiones, una zona que también resulta difícil de alinear en estudios más amplios. La identidad promedio fue de \[X\] %, y las diferencias entre especies se concentraron en \[región\]. Dentro de cada especie, \[describir si aparecen E200K, D178N, M129V o E211K\]. Por el tamaño de la muestra, estos resultados son descriptivos.
 
 # 3. Diagrama de flujo
 
@@ -138,7 +136,6 @@ Los parámetros utilizados fueron:
 | Parámetro | Justificación |
 |------------------------------------|------------------------------------|
 | `--outfmt=clu` | Obtener el resultado en formato CLUSTAL. |
-| `--localpair` | Incorporar información de alineamientos locales por pares. |
 | `--maxiterate 1000` | Permitir hasta 1000 iteraciones de refinamiento. |
 | `--threads=1` / `--thread 1` | Limitar el consumo de recursos del servidor compartido. |
 
@@ -272,6 +269,14 @@ seqkit rmdup -s familia_PRNP.faa | grep -c "^>"
 
 El resultado esperado es `1`. Una vez confirmado, podrás afirmar que los cuatro registros representan una misma secuencia de aminoácidos.
 
+![Alineamiento intraespecífico de PRNP de Bos taurus](figuras/PRNP_bovinos_clustalo.svg){#fig-clustalo}
+
+> Figura 2. Visualización en Jalview del alineamiento múltiple de cuatro secuencias proteicas de PRNP de *Bos taurus*, obtenido mediante Clustal Omega. El alineamiento presenta 264 posiciones, una identidad del 100 % y ausencia de gaps.
+
+**Interpretación:**
+
+> La visualización del alineamiento en Jalview permite corroborar la conservación completa de las secuencias analizadas. No se observaron sustituciones, inserciones ni deleciones de aminoácidos, lo que coincide con las estadísticas obtenidas mediante Easel y SeqKit.
+
 ## 2.7. Discusión
 
 Los alineamientos muestran una conservación completa de la secuencia proteica en los registros analizados de *Bos taurus*.
@@ -294,7 +299,7 @@ Sin embargo, nuestro análisis presenta algunas limitaciones:
 
 Sí, parcialmente. Los alineamientos permitieron determinar que no se detectaron diferencias de aminoácidos entre los cuatro registros de PRNP de *Bos taurus* analizados.
 
-Sin embargo, para responder completamente la pregunta de investigación, es necesario integrar este resultado con los análisis intraespecíficos de *Homo sapiens* y los interespecíficos entre humanos y bovinos.
+Sin embargo, para responder completamente la pregunta de investigación, es necesario integrar este resultado con los análisis intraespecíficos de *Homo sapiens* y los interespecíficos entre humanos y bovinos.\
 
 ## Parte 3 del análisis: alineamiento de proteínas de humanos contra vacas.
 
