@@ -50,9 +50,34 @@ Lo que haremos será comparar múltiples secuencias de humanos y bovinos de la s
 
 # 2. Abstract
 
+ HEAD
 Las enfermedades priónicas ocurren cuando la proteína priónica celular (PrPC) adopta una conformación anómala (PrPSc) capaz de propagarse. En humanos pueden ser esporádicas, hereditarias o adquiridas, y en bovinos se describió la variante heredable E211K, análoga a la mutación humana E200K. En este trabajo nos preguntamos cómo se diferencian las proteínas priónicas de *Homo sapiens* y *Bos taurus* entre especies y dentro de cada especie, comparando secuencias de individuos sanos y enfermos. Analizamos siete secuencias de PRNP obtenidas de \[base de datos\] (\[accesiones\]), que alineamos con MAFFT \[versión\] y Clustal Omega \[versión\]. Después evaluamos la concordancia por columna entre ambos alineamientos y describimos su composición con esl-alistat. Los dos métodos produjeron alineamientos casi idénticos, ya que solo una de 264 columnas tuvo una concordancia menor a 0.5. Esa columna corresponde al residuo 92 de la proteína humana, en el límite de la región de octarrepeticiones, una zona que también resulta difícil de alinear en estudios más amplios. La identidad promedio fue de \[X\] %, y las diferencias entre especies se concentraron en \[región\]. Dentro de cada especie, \[describir si aparecen E200K, D178N, M129V o E211K\]. Por el tamaño de la muestra, estos resultados son descriptivos.
 
 # 3. Diagrama de flujo
+
+# 3. Diagrama de flujo 
+
+```{mermaid}
+flowchart TD
+    A[Pregunta de investigación] --> B[Obtención de secuencias]
+    B --> C[Preparación de archivos FASTA]
+
+    C --> D[Humanos - Humanos]
+    C --> E[Bovinos - Bovinos]
+    C --> F[Humanos - Bovinos]
+
+    D --> G[Alineamiento intraespecífico humano]
+    E --> H[Alineamiento intraespecífico de PRNP bovino]
+    F --> I[Alineamiento interespecífico]
+
+    G --> J[Análisis de resultados]
+    H --> J
+    I --> J
+
+    J --> K[Integración de resultados]
+    K --> L[Conclusiones]
+```
+ acaa952a2e0e008bac6037802ac6d2e60cbbf3cc
 
 # 4. Docuementación del proceso y resultados por cada parte del análisis
 
@@ -67,6 +92,24 @@ Las enfermedades priónicas ocurren cuando la proteína priónica celular (PrPC)
 ## Parte 2 del análisis: alineamiento de proteínas de vacas.
 
 ### ¿Por qué elegimos esta herramienta y parámetros?
+
+Elegimos MAFFT y Clustal Omega porque son herramientas que permiten realizar alineamientos múltiples de secuencias, identificar regiones conservadas y cuantificar su identidad.
+
+Utilizamos ambos programas para comparar los resultados obtenidos mediante diferentes estrategias de alineamiento y evaluar su consistencia.
+
+En MAFFT utilizamos la estrategia L-INS-i, debido a que trabajamos con un número reducido de secuencias. Por otro lado, Clustal Omega utiliza una estrategia de alineamiento progresivo basada en perfiles.
+
+### 
+
+Los parámetros utilizados fueron:
+
+| Herramienta | Parámetro | Justificación |
+|----|----|----|
+| MAFFT | `--localpair` | Considerar alineamientos locales por pares. |
+| MAFFT | `--maxiterate 1000` | Permitir el refinamiento iterativo del alineamiento. |
+| MAFFT | `--thread 1` | Limitar el uso de recursos del servidor. |
+| Clustal Omega | `--outfmt=clu` | Obtener un archivo en formato CLUSTAL. |
+| Clustal Omega | `--threads=1` | Utilizar un solo núcleo del procesador. |
 
 ### Pasos seguidos (bien documentados):
 
@@ -114,10 +157,10 @@ Citen la fuente de los datos, el artículo original de los programas o algoritmo
 
 Todas las referencias van al final, con formato mínimo Autor, Año, Revista, DOI, y citadas en el texto donde las mencionan.
 
--   Sievers, F., Wilm, A., Dineen, D., Gibson, T. J., Karplus, K., Li, W., Lopez, R., McWilliam, H., Remmert, M., Söding, J., Thompson, J. D., & Higgins, D. G. (2011). Fast, scalable generation of high-quality protein multiple sequence alignments using Clustal Omega. *Molecular Systems Biology*, 7, 539. <https://doi.org/10.1038/msb.2011.75>
+- Sievers, F., Wilm, A., Dineen, D., Gibson, T. J., Karplus, K., Li, W., Lopez, R., McWilliam, H., Remmert, M., Söding, J., Thompson, J. D., & Higgins, D. G. (2011). Fast, scalable generation of high-quality protein multiple sequence alignments using Clustal Omega. *Molecular Systems Biology*, 7, 539. <https://doi.org/10.1038/msb.2011.75>
 
--   Katoh, K., & Standley, D. M. (2013). MAFFT multiple sequence alignment software version 7: improvements in performance and usability. *Molecular Biology and Evolution*, 30(4), 772–780. <https://doi.org/10.1093/molbev/mst010>
+- Katoh, K., & Standley, D. M. (2013). MAFFT multiple sequence alignment software version 7: improvements in performance and usability. *Molecular Biology and Evolution*, 30(4), 772–780. <https://doi.org/10.1093/molbev/mst010>
 
--   Colby, D. W., & Prusiner, S. B. (2011). Prions. *Cold Spring Harbor Perspectives in Biology*, 3(1), a006833. <https://doi.org/10.1101/cshperspect.a006833>
+- Colby, D. W., & Prusiner, S. B. (2011). Prions. *Cold Spring Harbor Perspectives in Biology*, 3(1), a006833. <https://doi.org/10.1101/cshperspect.a006833>
 
--   
+- 
