@@ -1,0 +1,27 @@
+CLUSTAL O(1.2.4) multiple sequence alignment
+
+
+pdb|1FKC|A       ------------------------------------------------------------
+NP_000302.1      MANLGCWMLVLFVATWSDLGLCKKRPKPGGWNTGGSRYPGQGSPGGNRYPPQGGGGWGQP
+pdb|3HEQ|B       ------------------------------------------------------------
+                                                                             
+
+pdb|1FKC|A       -----------------------------GQGGGTHSQWNKPSKPKTNMKHMAGAAAAGA
+NP_000302.1      HGGGWGQPHGGGWGQPHGGGWGQPHGGGWGQGGGTHSQWNKPSKPKTNMKHMAGAAAAGA
+pdb|3HEQ|B       -----------------------------GQGGGTHSQWNKPSKPKTNMKHMAGAAAAGA
+                                              *******************************
+
+pdb|1FKC|A       VVGGLGGYMLGSAMSRPIIHFGSDYEDRYYRENMHRYPNQVYYRPMDEYSNQNNFVHDCV
+NP_000302.1      VVGGLGGYMLGSAMSRPIIHFGSDYEDRYYRENMHRYPNQVYYRPMDEYSNQNNFVHDCV
+pdb|3HEQ|B       VVGGLGGYMLGSAMSRPIIHFGSDYEDRYYRENMHRYPNQVYYRPMDEYSNQNNFVHNCV
+                 *********************************************************:**
+
+pdb|1FKC|A       NITIKQHTVTTTTKGENFTKTDVKMMERVVEQMCITQYERESQAYYQRGSS---------
+NP_000302.1      NITIKQHTVTTTTKGENFTETDVKMMERVVEQMCITQYERESQAYYQRGSSMVLFSSPPV
+pdb|3HEQ|B       NITIKQHTVTTTTKGENFTETDVKMMERVVEQMCITQYERESQAYYQRGSS---------
+                 *******************:*******************************         
+
+pdb|1FKC|A       -------------
+NP_000302.1      ILLISFLIFLIVG
+pdb|3HEQ|B       -------------
+                              

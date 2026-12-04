@@ -117,23 +117,13 @@ flowchart TD
 
 acaa952a2e0e008bac6037802ac6d2e60cbbf3cc
 
-# 4. Docuementación del proceso y resultados por cada parte del análisis
+# 4. Docuementación del proceso y resultados 
 
-## Parte 1 del análisis: alineamiento de proteínas de humanos.
+Este proyecto se dividió en tres partes para su ejecución: comparación intraespecie en *Homo sapiens*, comparación intraespecie en *Bos taurus*, y comparación interespecie entre *Homo sapiens* y *Bos taurus*.
 
-### ¿Por qué elegimos esta herramienta y parámetros?
+El objetivo general fue evaluar la identidad entre las secuencias de aminoácidos de la proteína PrP, codificada por el gen PRNP en *Bos taurus* y *Homo sapiens*.
 
-### Pasos seguidos (bien documentados):
-
-### ¿El resultado principal contesta la pregunta del criterio 1?
-
-## Parte 2 del análisis: alineamiento de proteínas de vacas.
-
-## **2.1. Objetivo**
-
-Evaluar la conservación de la secuencia de aminoácidos de la proteína PrP, codificada por el gen PRNP de *Bos taurus*, mediante alineamientos múltiples, para identificar posibles diferencias intraespecíficas.
-
-## **2.2. ¿Por qué elegimos esta herramienta y parámetros?**
+## **2.1. ¿Por qué elegimos esta herramienta y parámetros?**
 
 Elegimos Clustal Omega y MAFFT porque ambos permiten realizar alineamientos múltiples mediante estrategias computacionales diferentes. El uso de los dos programas nos permite comparar la consistencia de los resultados.
 
@@ -143,17 +133,21 @@ Se realizó un alineamiento múltiple de las secuencias completas, debido a que 
 
 Los parámetros utilizados fueron:
 
-| Parámetro | Justificación |
-|------------------------------------|------------------------------------|
-| `--outfmt=clu` | Obtener el resultado en formato CLUSTAL. |
-| `--maxiterate 1000` | Permitir hasta 1000 iteraciones de refinamiento. |
-| `--threads=1` / `--thread 1` | Limitar el consumo de recursos del servidor compartido. |
++-----------------------------------+---------------------------------------------------------+
+| Parámetro                         | Justificación                                           |
++===================================+=========================================================+
+| `--outfmt=clu`                    | Obtener el resultado en formato CLUSTAL.                |
++-----------------------------------+---------------------------------------------------------+
+| `--maxiterate 1000`               | Permitir hasta 1000 iteraciones de refinamiento.        |
++-----------------------------------+---------------------------------------------------------+
+| `--threads=1` / `--thread 1`      | Limitar el consumo de recursos del servidor compartido. |
++-----------------------------------+---------------------------------------------------------+
 
 También utilizamos las herramientas SeqKit y Easel para obtener estadísticas descriptivas y T-Coffee para cuantificar el acuerdo entre ambos alineamientos.
 
-## **2.3. Origen y características de los datos**
+## **2.2. Origen y características de los datos**
 
-Se analizaron cuatro registros proteicos correspondientes al gen PRNP de *Bos taurus*, obtenidos de bases de datos públicas.
+Se analizaron cuatro registros proteicos correspondientes al gen PRNP de *Bos taurus*, obtenidos de la base de datos pública PDB (Protein Data Bank) y UniProt.
 
 | Característica       | Descripción              |
 |----------------------|--------------------------|
@@ -166,6 +160,32 @@ Se analizaron cuatro registros proteicos correspondientes al gen PRNP de *Bos ta
 | Longitud individual  | 264 aa                   |
 | Total de aminoácidos | 1056                     |
 
+Se analizaron tres registros proteicos correspondientes al gen PRNP de *Homo sapiens*, obtenidos de las bases de datos públicas NCBI (National Center for Biotechnology Information) y PDB (Protein Data Bank).
+
++----------------------+--------------------------+
+| Característica       | Descripción              |
++======================+==========================+
+| Organismo            | *Homo sapiens*           |
++----------------------+--------------------------+
+| Gen                  | PRNP                     |
++----------------------+--------------------------+
+| Proteína             | PrP                      |
++----------------------+--------------------------+
+| Tipo de dato         | Secuencia de aminoácidos |
++----------------------+--------------------------+
+| Formato              | FASTA                    |
++----------------------+--------------------------+
+| Número de registros  | 3                        |
++----------------------+--------------------------+
+| Longitud individual  | variable:                |
+|                      |                          |
+|                      | `NP_000302.1`: 253 aa    |
+|                      |                          |
+|                      | `1FKC` y `3HEQ`: 142 aa  |
++----------------------+--------------------------+
+| Total de aminoácidos | 537 aa                   |
++----------------------+--------------------------+
+
 ## 2.4. Pasos seguidos
 
 ### Paso 1. Preparación de las secuencias
@@ -173,20 +193,25 @@ Se analizaron cuatro registros proteicos correspondientes al gen PRNP de *Bos ta
 Se integraron las secuencias proteicas en un único archivo FASTA.
 
 ```         
-cat datos/*.faa > familia_PRNP.faa
+# Para la parte 3: todas las secuencias
+cat datos/*.fasta > all.fasta
+# Para la parte 2: todas las secuencias de Bos taurus
+cat datos/Bos* > bos_taurus_all.fasta
+# Para la parte 1: todas las secuencias de humano
+cat datos/human* > human_all.fasta
 ```
 
 Se verificó el número de registros, sus identificadores y sus longitudes.
 
 ```         
-grep "^>" familia_PRNP.faa
+grep "^>" *all.fasta
 ```
 
 ```         
-seqkit stats -a familia_PRNP.faa
+seqkit stats -a *all.fasta
 ```
 
-**Salida:** archivo `familia_PRNP.faa`, con las cuatro secuencias proteicas.
+**Salida:** archivo de la forma \*all.fasta con todas las secuencias protéicas correpondientes.
 
 ### Paso 2. Alineamiento con Clustal Omega
 
@@ -250,6 +275,8 @@ t_coffee -other_pg aln_compare \
 
 ## 2.5. Resultados
 
+### Parte 2: alineamiento intraespecie de Bos taurus
+
 | Característica            |     | Clustal Omega |     | MAFFT |
 |---------------------------|-----|---------------|-----|-------|
 | Número de secuencias      |     | 4             |     | 4     |
@@ -260,6 +287,25 @@ t_coffee -other_pg aln_compare \
 | Longitud promedio         |     | 264           |     | 264   |
 | Gaps                      |     | 0             |     | 0     |
 | Identidad promedio        |     | 100 %         |     | 100 % |
+
+### Parte 3: alineamiento interespecie.
+
+En esta gráfica se comparan los alineamientos MAFFT-ClusterOmega. En esta parte resulta mucho más útil la comparación porque existe más divergencia entre las secuencias.
+
+```{R}
+library(ggplot2)
+
+d <- read.delim("resultados/acuerdo.tsv", na.strings = "NA")
+
+ggplot(d, aes(columna, acuerdo)) +
+  geom_line() +
+  geom_hline(yintercept = 0.5, linetype = "dashed", colour = "grey50") +
+  labs(x = "Columna del alineamiento (Clustal Omega)",
+       y = "Concordancia con MAFFT") +
+  theme_minimal()
+
+ggsave("resultados/acuerdo.png", width = 8, height = 4, dpi = 300)
+```
 
 ## 2.6. Verificación de los resultados
 

@@ -1,0 +1,2 @@
+# columnas en aln1: 264; con acuerdo < 0.5: 1
+# region 1: columnas 95-95 (1 col)
