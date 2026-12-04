@@ -20,17 +20,37 @@ date: today
 
 ## c) Datos:
 
+Los datos fueron obtenidos de:
+
+NCBI
+
+PDB
+
+En total se reunieron 7 secuencias, las cuales se encuentran almacenadas en la carpeta /data de este repositorio.
+
 ### Tamaño de los datos:
+
+Para este proyecto no trabajamos con tablas de datos, por lo que no tenemos un tamaño de estos. Sin embargo, sobre el peso de nuestras secuencias por separado, podemos decir que varían en un rango de 181B - 352B.
 
 ### Qué tablas van a procesar en R:
 
+No procesaremos tablas para este proyecto. Únicamente uniremos las secuencias en archivos determinados para cada uno de los 3 análisis que haremos.
+
 ## d) ¿Qué comparación o resumen contesta su pregunta?
+
+Lo que haremos será comparar múltiples secuencias de humanos y bovinos de la siguiente forma:
+
+1.  Humanos vs humanos: 1 secuencia de humano sano y 2 secuencias de humano con enfermedad asociada a priones.
+2.  Bovinos vs bovinos: 4 secuencias de bovinos con enfermedad asociada a priones.
+3.  Bovinos vs humanos: 7 secuencias en total: las utilizadas en los dos análisis anteriores.
 
 ## e) Enlace al repositorio:
 
 <https://github.com/Elirainbow/ProyectoFinalBioinfoI.git>
 
 # 2. Abstract
+
+Las enfermedades priónicas ocurren cuando la proteína priónica celular (PrPC) adopta una conformación anómala (PrPSc) capaz de propagarse. En humanos pueden ser esporádicas, hereditarias o adquiridas, y en bovinos se describió la variante heredable E211K, análoga a la mutación humana E200K. En este trabajo nos preguntamos cómo se diferencian las proteínas priónicas de *Homo sapiens* y *Bos taurus* entre especies y dentro de cada especie, comparando secuencias de individuos sanos y enfermos. Analizamos siete secuencias de PRNP obtenidas de \[base de datos\] (\[accesiones\]), que alineamos con MAFFT \[versión\] y Clustal Omega \[versión\]. Después evaluamos la concordancia por columna entre ambos alineamientos y describimos su composición con esl-alistat. Los dos métodos produjeron alineamientos casi idénticos, ya que solo una de 264 columnas tuvo una concordancia menor a 0.5. Esa columna corresponde al residuo 92 de la proteína humana, en el límite de la región de octarrepeticiones, una zona que también resulta difícil de alinear en estudios más amplios. La identidad promedio fue de \[X\] %, y las diferencias entre especies se concentraron en \[región\]. Dentro de cada especie, \[describir si aparecen E200K, D178N, M129V o E211K\]. Por el tamaño de la muestra, estos resultados son descriptivos.
 
 # 3. Diagrama de flujo
 
@@ -56,15 +76,25 @@ date: today
 
 ### ¿Por qué elegimos esta herramienta y parámetros?
 
-Se eligió un alineamiento múltiple porque la pregunta se centra en determinar lo parecidas (o no) que son varias secuencias entre ellas, por lo que necesitamos alineamiento múltiple.
+Se eligió un alineamiento múltiple porque la pregunta se centra en determinar la identidad entre varias secuencias.
 
 ### Pasos ejecutados (bien documentados):
 
-1.  
+1.  Reunir todas las secuencias disponibles para el alineamiento interespecifico.
+
+2.  Ejecutar el alineamiento con ClustalOmega.
+
+3.  Ejecutar el alineamiento con MAFFT.
+
+4.  Observar la composición de ambos alineamientos con esl-alistat.
+
+5.  Comparar los alineamientos con t-coffe.
+
+6.  Visualizar los alineamientos en Jalview.
 
 ### ¿El resultado principal contesta la pregunta del criterio 1?
 
-Considero que es una respuesta, pero sin poder estadístico. Con ambos alineamientos observamos que
+Considero que es una respuesta, aunque tenemos una limitación estadísticamente porque obtuvimos únicamente 7 secuencias en total. Con ambos alineamientos observamos que
 
 # 5. Discusión
 
