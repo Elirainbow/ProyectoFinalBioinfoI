@@ -58,8 +58,6 @@ Bovinos vs bovinos: 4 secuencias de bovinos con enfermedad asociada a priones.
 
 Bovinos vs humanos: 7 secuencias en total: las utilizadas en los dos análisis anteriores.
 
-<!-- ## e) Enlace al repositorio: -->
-
 <https://github.com/Elirainbow/ProyectoFinalBioinfoI.git>
 
 # 2. Abstract
