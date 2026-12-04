@@ -1,0 +1,10 @@
+Alignment number:    1
+Format:              aligned FASTA
+Number of sequences: 4
+Alignment length:    264
+Total # residues:    1056
+Smallest:            264
+Largest:             264
+Average length:      264.0
+Average identity:    100%
+//
