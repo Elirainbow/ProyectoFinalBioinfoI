@@ -58,48 +58,53 @@ HEAD Las enfermedades priónicas ocurren cuando la proteína priónica celular (
 
 ```{mermaid}
 %%| label: fig-pipeline
-%%| fig-cap: "Diagrama de flujo general del proyecto."
+%%| fig-cap: "Flujo de trabajo del análisis intraespecífico e interespecífico de las proteínas priónicas."
 
 flowchart TD
 
-A[Pregunta de investigación]
-B["NCBI y UniProt: secuencias FASTA"]
-C["Preparación de datos: Bash y SeqKit"]
+    A[Pregunta de investigación]
+    A --> B[NCBI y UniProt]
+    B --> C[Preparación de secuencias FASTA: Bash y SeqKit]
 
-A --> B --> C
+    C --> D[Humanos vs. humanos]
+    C --> E[Bovinos vs. bovinos]
+    C --> F[Humanos vs. bovinos]
 
-C --> D["Humanos vs. Humanos"]
-C --> E["Bovinos vs. Bovinos"]
-C --> F["Humanos vs. Bovinos"]
+    D --> G[Análisis intraespecífico humano]
+    E --> H[Análisis intraespecífico de PRNP bovino]
+    F --> I[Análisis interespecífico]
 
-D --> G["Alineamiento intraespecífico humano"]
-E --> H["Alineamiento múltiple de PRNP bovino"]
-F --> I["Alineamiento interespecífico"]
+    G --> G1[Clustal Omega: .aln]
+    G --> G2[MAFFT: .fasta]
 
-H --> H1["Clustal Omega: archivo .aln"]
-H --> H2["MAFFT: archivo .fasta"]
+    H --> H1[Clustal Omega: .aln]
+    H --> H2[MAFFT: .fasta]
 
-H1 --> J["Easel y SeqKit: estadísticas"]
-H2 --> J
-H1 --> K["T-Coffee: acuerdo"]
-H2 --> K
+    I --> I1[Clustal Omega: .aln]
+    I --> I2[MAFFT: .fasta]
 
-G --> L["Resultados humanos"]
-I --> M["Resultados interespecíficos"]
+    G1 --> J[Easel, SeqKit y T-Coffee]
+    G2 --> J
 
-J --> N["R: importar, validar y resumir"]
-K --> N
-L --> N
-M --> N
+    H1 --> K[Easel, SeqKit y T-Coffee]
+    H2 --> K
 
-N --> O["Tablas CSV/TSV y figuras ggplot2"]
-O --> P["Discusión y conclusiones"]
-P --> Q["Reporte Quarto HTML y GitHub"]
+    I1 --> L[Easel, SeqKit y T-Coffee]
+    I2 --> L
 
-style E fill:#dcfce7,color:#000
-style H fill:#dcfce7,color:#000
-style H1 fill:#dcfce7,color:#000
-style H2 fill:#dcfce7,color:#000
+    J --> M[Estadísticas y acuerdo]
+    K --> N[Estadísticas y acuerdo]
+    L --> O[Estadísticas y acuerdo]
+
+    M --> P[Procesamiento e integración en R]
+    N --> P
+    O --> P
+
+    P --> R[Discusión y conclusiones]
+    R --> S[Reporte Quarto HTML y GitHub]
+
+    classDef verde fill:#dcfce7,stroke:#16a34a,color:#000
+    class D,E,F,G,H,I,G1,G2,H1,H2,I1,I2,J,K,L,M,N,O verde
 ```
 
 acaa952a2e0e008bac6037802ac6d2e60cbbf3cc

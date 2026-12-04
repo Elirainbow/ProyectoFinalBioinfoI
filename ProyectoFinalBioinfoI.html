@@ -199,49 +199,54 @@ ul.task-list li input[type="checkbox"] {
 <div>
 <pre class="mermaid mermaid-js" data-label="fig-pipeline">flowchart TD
 
-A[Pregunta de investigación]
-B["NCBI y UniProt: secuencias FASTA"]
-C["Preparación de datos: Bash y SeqKit"]
+    A[Pregunta de investigación]
+    A --&gt; B[NCBI y UniProt]
+    B --&gt; C[Preparación de secuencias FASTA: Bash y SeqKit]
 
-A --&gt; B --&gt; C
+    C --&gt; D[Humanos vs. humanos]
+    C --&gt; E[Bovinos vs. bovinos]
+    C --&gt; F[Humanos vs. bovinos]
 
-C --&gt; D["Humanos vs. Humanos"]
-C --&gt; E["Bovinos vs. Bovinos"]
-C --&gt; F["Humanos vs. Bovinos"]
+    D --&gt; G[Análisis intraespecífico humano]
+    E --&gt; H[Análisis intraespecífico de PRNP bovino]
+    F --&gt; I[Análisis interespecífico]
 
-D --&gt; G["Alineamiento intraespecífico humano"]
-E --&gt; H["Alineamiento múltiple de PRNP bovino"]
-F --&gt; I["Alineamiento interespecífico"]
+    G --&gt; G1[Clustal Omega: .aln]
+    G --&gt; G2[MAFFT: .fasta]
 
-H --&gt; H1["Clustal Omega: archivo .aln"]
-H --&gt; H2["MAFFT: archivo .fasta"]
+    H --&gt; H1[Clustal Omega: .aln]
+    H --&gt; H2[MAFFT: .fasta]
 
-H1 --&gt; J["Easel y SeqKit: estadísticas"]
-H2 --&gt; J
-H1 --&gt; K["T-Coffee: acuerdo"]
-H2 --&gt; K
+    I --&gt; I1[Clustal Omega: .aln]
+    I --&gt; I2[MAFFT: .fasta]
 
-G --&gt; L["Resultados humanos"]
-I --&gt; M["Resultados interespecíficos"]
+    G1 --&gt; J[Easel, SeqKit y T-Coffee]
+    G2 --&gt; J
 
-J --&gt; N["R: importar, validar y resumir"]
-K --&gt; N
-L --&gt; N
-M --&gt; N
+    H1 --&gt; K[Easel, SeqKit y T-Coffee]
+    H2 --&gt; K
 
-N --&gt; O["Tablas CSV/TSV y figuras ggplot2"]
-O --&gt; P["Discusión y conclusiones"]
-P --&gt; Q["Reporte Quarto HTML y GitHub"]
+    I1 --&gt; L[Easel, SeqKit y T-Coffee]
+    I2 --&gt; L
 
-style E fill:#dcfce7,color:#000
-style H fill:#dcfce7,color:#000
-style H1 fill:#dcfce7,color:#000
-style H2 fill:#dcfce7,color:#000
+    J --&gt; M[Estadísticas y acuerdo]
+    K --&gt; N[Estadísticas y acuerdo]
+    L --&gt; O[Estadísticas y acuerdo]
+
+    M --&gt; P[Procesamiento e integración en R]
+    N --&gt; P
+    O --&gt; P
+
+    P --&gt; R[Discusión y conclusiones]
+    R --&gt; S[Reporte Quarto HTML y GitHub]
+
+    classDef verde fill:#dcfce7,stroke:#16a34a,color:#000
+    class D,E,F,G,H,I,G1,G2,H1,H2,I1,I2,J,K,L,M,N,O verde
 </pre>
 </div>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-pipeline-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;1: Diagrama de flujo general del proyecto.
+Figure&nbsp;1: Flujo de trabajo del análisis intraespecífico e interespecífico de las proteínas priónicas.
 </figcaption>
 </figure>
 </div>
