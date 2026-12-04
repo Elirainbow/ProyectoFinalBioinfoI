@@ -40,9 +40,9 @@ No procesaremos tablas para este proyecto. Únicamente uniremos las secuencias e
 
 Lo que haremos será comparar múltiples secuencias de humanos y bovinos de la siguiente forma:
 
-1.  Humanos vs humanos: 1 secuencia de humano sano y 2 secuencias de humano con enfermedad asociada a priones.
-2.  Bovinos vs bovinos: 4 secuencias de bovinos con enfermedad asociada a priones.
-3.  Bovinos vs humanos: 7 secuencias en total: las utilizadas en los dos análisis anteriores.
+1.  Humanos vs humanos: una secuencia de humano sano y dos secuencias de humano con enfermedad asociada a priones.
+2.  Bovinos vs bovinos: cuatro secuencias de bovinos con enfermedad asociada a priones.
+3.  Bovinos vs humanos: siete secuencias en total: las utilizadas en los dos análisis anteriores.
 
 ## e) Enlace al repositorio:
 
@@ -51,8 +51,6 @@ Lo que haremos será comparar múltiples secuencias de humanos y bovinos de la s
 # 2. Abstract
 
 HEAD Las enfermedades priónicas ocurren cuando la proteína priónica celular (PrPC) adopta una conformación anómala (PrPSc) capaz de propagarse. En humanos pueden ser esporádicas, hereditarias o adquiridas, y en bovinos se describió la variante heredable E211K, análoga a la mutación humana E200K. En este trabajo nos preguntamos cómo se diferencian las proteínas priónicas de *Homo sapiens* y *Bos taurus* entre especies y dentro de cada especie, comparando secuencias de individuos sanos y enfermos. Analizamos siete secuencias de PRNP obtenidas de \[base de datos\] (\[accesiones\]), que alineamos con MAFFT \[versión\] y Clustal Omega \[versión\]. Después evaluamos la concordancia por columna entre ambos alineamientos y describimos su composición con esl-alistat. Los dos métodos produjeron alineamientos casi idénticos, ya que solo una de 264 columnas tuvo una concordancia menor a 0.5. Esa columna corresponde al residuo 92 de la proteína humana, en el límite de la región de octarrepeticiones, una zona que también resulta difícil de alinear en estudios más amplios. La identidad promedio fue de \[X\] %, y las diferencias entre especies se concentraron en \[región\]. Dentro de cada especie, \[describir si aparecen E200K, D178N, M129V o E211K\]. Por el tamaño de la muestra, estos resultados son descriptivos.
-
-# 3. Diagrama de flujo
 
 # 3. Diagrama de flujo
 
@@ -109,23 +107,15 @@ flowchart TD
 
 acaa952a2e0e008bac6037802ac6d2e60cbbf3cc
 
-# 4. Docuementación del proceso y resultados por cada parte del análisis
+# 4. Docuementación del proceso y resultados 
 
-## Parte 1 del análisis: alineamiento de proteínas de humanos.
+En este proyecto se fragmentó el procedimiento en tres pasos, pero esencialmente para cada uno de estos se siguió el mismo procedimiento.
 
-### ¿Por qué elegimos esta herramienta y parámetros?
-
-### Pasos seguidos (bien documentados):
-
-### ¿El resultado principal contesta la pregunta del criterio 1?
-
-## Parte 2 del análisis: alineamiento de proteínas de vacas.
-
-## **2.1. Objetivo**
+### **2.1. Objetivo**
 
 Evaluar la conservación de la secuencia de aminoácidos de la proteína PrP, codificada por el gen PRNP de *Bos taurus*, mediante alineamientos múltiples, para identificar posibles diferencias intraespecíficas.
 
-## **2.2. ¿Por qué elegimos esta herramienta y parámetros?**
+### **2.2. ¿Por qué elegimos esta herramienta y parámetros?**
 
 Elegimos Clustal Omega y MAFFT porque ambos permiten realizar alineamientos múltiples mediante estrategias computacionales diferentes. El uso de los dos programas nos permite comparar la consistencia de los resultados.
 
@@ -144,7 +134,11 @@ Los parámetros utilizados fueron:
 
 También utilizamos las herramientas SeqKit y Easel para obtener estadísticas descriptivas y T-Coffee para cuantificar el acuerdo entre ambos alineamientos.
 
-## **2.3. Origen y características de los datos**
+### **2.3. Origen y características de los datos**
+
+Para la primera parte:
+
+Para la segunda parte:
 
 Se analizaron cuatro registros proteicos correspondientes al gen PRNP de *Bos taurus*, obtenidos de bases de datos públicas.
 
@@ -159,14 +153,21 @@ Se analizaron cuatro registros proteicos correspondientes al gen PRNP de *Bos ta
 | Longitud individual  | 264 aa                   |
 | Total de aminoácidos | 1056                     |
 
-## 2.4. Pasos seguidos (bien documentados)
+Para la tercera parte:
+
+### 2.4. Pasos seguidos 
 
 ### Paso 1. Preparación de las secuencias
 
-Se integraron las secuencias proteicas en un único archivo FASTA.
+Se integraron las secuencias proteicas en un único archivo FASTA para cada una de las tres partes del proceso.
 
 ```         
-cat datos/*.faa > familia_PRNP.faa
+# Análisis interespecie:
+cat data/* > all.fasta
+# Análisis intraespecie para humanos
+cat data/human* > human_all.fasta
+# Análisis intraespecie para Bos taurus
+cat data/Bos* > bos_taurus_all.faa
 ```
 
 Se verificó el número de registros, sus identificadores y sus longitudes.
@@ -241,7 +242,7 @@ t_coffee -other_pg aln_compare \
 -al2 alineamientos/PRNP_mafft.fasta
 ```
 
-## 2.5. Resultados
+### 2.5. Resultados
 
 | Característica            |     | Clustal Omega |     | MAFFT |
 |---------------------------|-----|---------------|-----|-------|
@@ -254,7 +255,7 @@ t_coffee -other_pg aln_compare \
 | Gaps                      |     | 0             |     | 0     |
 | Identidad promedio        |     | 100 %         |     | 100 % |
 
-## 2.6. Verificación de los resultados
+### 2.6. Verificación de los resultados
 
 Para comprobar la consistencia de los resultados, se verificó manualmente el número total de residuos:
 
@@ -272,7 +273,7 @@ seqkit rmdup -s familia_PRNP.faa | grep -c "^>"
 
 El resultado esperado es `1`. Una vez confirmado, podrás afirmar que los cuatro registros representan una misma secuencia de aminoácidos.
 
-## 2.7. Discusión
+### 2.7. Discusión
 
 Los alineamientos muestran una conservación completa de la secuencia proteica en los registros analizados de *Bos taurus*.
 
@@ -280,17 +281,17 @@ Estos resultados son compatibles con investigaciones previas que reportan una el
 
 Sin embargo, nuestro análisis presenta algunas limitaciones:
 
-- El número de registros analizados es reducido.
+-   El número de registros analizados es reducido.
 
-- Algunos registros de distintas bases de datos pueden representar la misma proteína.
+-   Algunos registros de distintas bases de datos pueden representar la misma proteína.
 
-- Se desconoce el estado clínico de los individuos originales.
+-   Se desconoce el estado clínico de los individuos originales.
 
-- El acuerdo entre ambos algoritmos no permite determinar cuál es más preciso en alineamientos complejos.
+-   El acuerdo entre ambos algoritmos no permite determinar cuál es más preciso en alineamientos complejos.
 
-- No se puede generalizar la ausencia de variación a toda la especie.
+-   No se puede generalizar la ausencia de variación a toda la especie.
 
-## 2.8. ¿El resultado principal contesta la pregunta del criterio 1?
+### 2.8. ¿El resultado principal contesta la pregunta del criterio 1?
 
 Sí, parcialmente. Los alineamientos permitieron determinar que no se detectaron diferencias de aminoácidos entre los cuatro registros de PRNP de *Bos taurus* analizados.
 
@@ -298,9 +299,30 @@ Sin embargo, para responder completamente la pregunta de investigación, es nece
 
 ## Parte 3 del análisis: alineamiento de proteínas de humanos contra vacas.
 
-### ¿Por qué elegimos esta herramienta y parámetros?
+### 2.2 Objetivo
 
-Se eligió un alineamiento múltiple porque la pregunta se centra en determinar la identidad entre varias secuencias.
+Determinar las diferencias entre secuencias de la proteína PrP de humanos y vacas, y comparar con la literatura existente sobre las variaciones entre estas especies.
+
+### 2.3 ¿Por qué elegimos esta herramienta y parámetros?
+
+Al igual que e eligió un alineamiento múltiple porque la pregunta se centra en determinar la identidad entre varias secuencias.
+
+Elegimos Clustal Omega y MAFFT porque ambos permiten realizar alineamientos múltiples mediante estrategias computacionales diferentes. El uso de los dos programas nos permite comparar la consistencia de los resultados.
+
+Clustal Omega emplea un alineamiento progresivo basado en perfiles y modelos ocultos de Márkov (HMM), mientras que en MAFFT utilizamos la estrategia L-INS-i, que incorpora información de alineamientos locales por pares y refinamiento iterativo.
+
+Se realizó un alineamiento múltiple de las secuencias completas, debido a que buscábamos evaluar la conservación a lo largo de toda la proteína.
+
+Los parámetros utilizados fueron:
+
+| Parámetro | Justificación |
+|------------------------------------|------------------------------------|
+| `--outfmt=clu` | Obtener el resultado en formato CLUSTAL. |
+| `--localpair` | Incorporar información de alineamientos locales por pares. |
+| `--maxiterate 1000` | Permitir hasta 1000 iteraciones de refinamiento. |
+| `--threads=1` / `--thread 1` | Limitar el consumo de recursos del servidor compartido. |
+
+También utilizamos las herramientas SeqKit y Easel para obtener estadísticas descriptivas y T-Coffee para cuantificar el acuerdo entre ambos alineamientos.
 
 ### Pasos ejecutados (bien documentados):
 
@@ -338,10 +360,10 @@ Citen la fuente de los datos, el artículo original de los programas o algoritmo
 
 Todas las referencias van al final, con formato mínimo Autor, Año, Revista, DOI, y citadas en el texto donde las mencionan.
 
-- Sievers, F., Wilm, A., Dineen, D., Gibson, T. J., Karplus, K., Li, W., Lopez, R., McWilliam, H., Remmert, M., Söding, J., Thompson, J. D., & Higgins, D. G. (2011). Fast, scalable generation of high-quality protein multiple sequence alignments using Clustal Omega. *Molecular Systems Biology*, 7, 539. <https://doi.org/10.1038/msb.2011.75>
+-   Sievers, F., Wilm, A., Dineen, D., Gibson, T. J., Karplus, K., Li, W., Lopez, R., McWilliam, H., Remmert, M., Söding, J., Thompson, J. D., & Higgins, D. G. (2011). Fast, scalable generation of high-quality protein multiple sequence alignments using Clustal Omega. *Molecular Systems Biology*, 7, 539. <https://doi.org/10.1038/msb.2011.75>
 
-- Katoh, K., & Standley, D. M. (2013). MAFFT multiple sequence alignment software version 7: improvements in performance and usability. *Molecular Biology and Evolution*, 30(4), 772–780. <https://doi.org/10.1093/molbev/mst010>
+-   Katoh, K., & Standley, D. M. (2013). MAFFT multiple sequence alignment software version 7: improvements in performance and usability. *Molecular Biology and Evolution*, 30(4), 772–780. <https://doi.org/10.1093/molbev/mst010>
 
-- Colby, D. W., & Prusiner, S. B. (2011). Prions. *Cold Spring Harbor Perspectives in Biology*, 3(1), a006833. <https://doi.org/10.1101/cshperspect.a006833>
+-   Colby, D. W., & Prusiner, S. B. (2011). Prions. *Cold Spring Harbor Perspectives in Biology*, 3(1), a006833. <https://doi.org/10.1101/cshperspect.a006833>
 
-- 
+-   
