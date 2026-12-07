@@ -1,34 +1,45 @@
 ---
 title: "Proyecto Final de Bioinformática I"
 author: 
+  - Angel Alonso Garcia Ramirez 
   - Elizabeth Jiménez Meráz
   - Fernanda Venegas García
-  - Angel Alonso Garcia Ramirez 
 format:
   html:
     toc: true
     toc-depth: 3
 editor: visual
 date: today
+lang: es
 ---
 
-# 1. Pregunta, alcance y datos
+# 1. Pregunta biológica, alcance y datos
 
 ## a) Pregunta biológica
 
-¿Cómo se diferencían intra e interespecíficamente las proteínas priónicas de Bos taurus y Homo sapiens?
+¿Por qué surgió la pregunta?
 
-Nuesta hipótesis, basada en revisión de literatura, es que las proteínas priónicas varían entre especies, mientras que en los individuos de una misma especie, solo ocurren cambios en sustituciones puntuales, lo que forma barreras para las enfermedades y cambios que la proteína priónica pueda generar de una especie a otra.
+Los priones, mayormente y originalmente representados como la proteína PrP-Sc, son proteínas mal plegadas que causan enfermedades o daño en el organismo, y que tienen la capacidad de esparcir la enfermedad estimulando a proteínas al rededor suyo para que también cambien a un plegamiento patogénico. A pesar de su patogenicidad, esta proteína se encuentra altamente conservada en mamíferos, lo que sugiere una función que la ha exhortado de la eliminación evolutiva. Actualmente se tienen varias hipótesis de su función en el organismo, sin embargo, la evidencia más sólida vincula a PrPC con la formación y el mantenimiento de la mielina.
+
+En humanos, se ha identificado múltiples motivos por los que se presentan las enfermedades priónicas: contacto con priones o carne infectada, un plegamiento espontáneo o mutaciones en el gen que codifica las proteínas priónicas. Para la enfermedad de Creutzfeldt–Jakob y en el Insomnio Fatal se tienen hipótesis de plegamiento aparentemente espontáneo en algunos casos, aunque existen otros donde se presentan como la enfermedad familiar de Creutzfeldt–Jakob (fCJD) y el insomnio familiar fatal (FFI), que se relacionan con mutaciones identificadas, y junto con el síndrome de Gerstmann–Straüssler–Scheinker (GSS) - también relacionado a mutaciones genéticas - se diagnostican por sus síntomas. Otro motivo es el consumo de otros individuos (humanos o bovinos, donde cuando es por bovinos se denomina variante de CDJ) cuya carne contiene priones. Un caso muy particular de este tipo de prácticas es el canibalismo ritual practicado por el pueblo Fore de las tierras altas de Nueva Guinea, donde se produce el Kuru al comer los cerebros infectados de sus parientes fallecidos en un intento por inmortalizarlos. Finalmente, puede suceder que la enfermedad se produzca dentro de un entorno médico por tejidos (como la hormona del crecimiento de humano) o equipo infectado, en cuyo caso se denomina Enfermedad de Creutzfeldt–Jakob iatrogénica. (Cold Spring Harb Perspect Biol 2011;3:a006833).
+
+En bovinos (*Bos taurus* o vacas), se conoce principalmente la encefalopatía espongiforme bovina (EEB), que se origina por la acumulación de priones en el sistema nervioso central y el posterior deterioro neurológico progresivo. Se suele distinguir en dos formas principales: la EBB clásica, donde el ganado consume los priones, y la EBB atípica, donde los priones se generan espontáneamente en el animal. Como se mencionó antes, esta es una enfermedad zoonótica que causa una variante de la enfermedad de Creutzfeldt-Jakob (vECJ) en humanos.
+
+Dada la importancia en la industria ganadera y en la salud de de múltiples animales humanos y no humanos, hasta ahora se ha hecho investigación amplia de las proteínas PrPSc y su respectivo gen en múltiples especies. Nuestro equipo justifica la elección de este tema porque sabemos que existen diferencias entre individuos de la misma especie y entre especies, que afectan la susceptibilidad a las enfermedades priónicas, o incluso pueden resultar siendo una barrera que evita el contagio entre especies (Cold Spring Harb Perspect Biol 2011). La pregunta que nos hicimos, y que justo está relacionada a las barreras intra e interespecíficas que pueden existir para el contagio de enfermedades priónicas es: ¿Cómo se diferencían intra e interespecíficamente las proteínas priónicas de Bos taurus y Homo sapiens?
+
+Nuesta hipótesis, basada en revisión de literatura, es que las proteínas priónicas varían entre especies, mientras que en los individuos de una misma especie, solo ocurren cambios en sustituciones puntuales, lo que forma barreras para las enfermedades y cambios que la proteína priónica pueda generar de una especie a otra
 
 ## b) ¿Cómo se relaciona el proyecto con lo que vimos durante el curso?
 
-Git: Para llevar el control de las versiones y desarrollo colaborativo del proyecto.RStudio: Documentar el proceso y resultados del proyecto
+Git: Para llevar el control de las versiones y desarrollo colaborativo del proyecto.
 
-Alineamiento de secuencias, Clustal, Mafft: Para comparar las secuencias de proteínas priónicas entre humano-humano, bovino-bovino, humano-bovino
+RStudio: Documentar el proceso y resultados del proyecto
+
+Alineamiento de secuencias, ClustalOmega, MAFFT: Para comparar las secuencias de proteínas priónicas entre humano-humano, bovino-bovino, humano-bovino
 
 Bases de datos biológicas: Para obtener las secuencias y datos que usamos en el proyecto.
 
-## c) Datos:
+## c) Datos
 
 Los datos fueron obtenidos de:
 
@@ -36,17 +47,13 @@ NCBI
 
 PDB
 
-En total se reunieron 7 secuencias(4 de proteínas priónicas de Bos taurus, 3 de proteínas priónicas de Homo sapiens), las cuales se encuentran almacenadas en la carpeta /data de este repositorio.
+En total se reunieron 7 secuencias de proteínas (4 de proteínas priónicas de Bos taurus, 3 de proteínas priónicas de Homo sapiens), las cuales se encuentran almacenadas en la carpeta */data* de este repositorio de GitHub.
 
 Tamaño de los datos:
 
-Para este proyecto no trabajamos con tablas de datos, por lo que no tenemos un tamaño de estos. Sin embargo, sobre el peso de nuestras secuencias por separado, podemos decir que varían en un rango de 181B - 352B.
+Para este proyecto trabajamos con archivos fasta en lugar de procesar tablas de datos, por lo que no podemos reportar dimensiones. Sin embargo, sobre el peso de nuestras secuencias por separado, podemos decir que varían en un rango de 181B - 352B, y unidas pesan 2kB.
 
-Qué tablas van a procesar en R:
-
-No procesaremos tablas para este proyecto. Únicamente uniremos las secuencias en archivos determinados para cada uno de los 3 análisis que haremos.
-
-## d) ¿Qué comparación o resumen contesta su pregunta?
+## d) ¿Qué comparación o resumen contesta nuestra pregunta?
 
 Lo que haremos será comparar múltiples secuencias de humanos y bovinos de la siguiente forma:
 
@@ -56,17 +63,19 @@ Bovinos vs bovinos: 4 secuencias de bovinos con enfermedad asociada a priones.
 
 Bovinos vs humanos: 7 secuencias en total: las utilizadas en los dos análisis anteriores.
 
+## e) Link al repositorio
+
 <https://github.com/Elirainbow/ProyectoFinalBioinfoI.git>
 
 # 2. Abstract
 
-HEAD Las enfermedades priónicas ocurren cuando la proteína priónica celular (PrPC) adopta una conformación anómala (PrPSc) capaz de propagarse. En humanos pueden ser esporádicas, hereditarias o adquiridas, y en bovinos se describió la variante heredable E211K, análoga a la mutación humana E200K. En este trabajo nos preguntamos cómo se diferencian las proteínas priónicas de *Homo sapiens* y *Bos taurus* entre especies y dentro de cada especie, comparando secuencias de individuos sanos y enfermos. Analizamos siete secuencias de PRNP obtenidas de NCBI y Uniprop (Bos taurus PRNP, ), que alineamos con MAFFT \[versión:7.526 (2024/Apr/26)\] y Clustal Omega \[versión:1.2.4\]. Después evaluamos la concordancia por columna entre ambos alineamientos y describimos su composición con esl-alistat. Los dos métodos produjeron alineamientos casi idénticos, ya que solo una de 264 columnas tuvo una concordancia menor a 0.5. Esa columna corresponde al residuo 92 de la proteína humana, en el límite de la región de octarrepeticiones, una zona que también resulta difícil de alinear en estudios más amplios. La identidad promedio intraespie fue de 100 % para Bos taurus, y 100% para Homo sapiens; Humo-bovino alcanzo hasta un 91.5% las diferencias entre especies se concentraron en \[región\]. Dentro de cada especie, \[describir si aparecen E200K, D178N, M129V o E211K\]. Por el tamaño de la muestra, estos resultados son descriptivos.
+Las enfermedades priónicas ocurren cuando la proteína priónica celular (PrPC) adopta una conformación anómala (PrPSc) capaz de propagarse. En humanos pueden ser esporádicas, hereditarias o adquiridas, y en bovinos, donde se se conoce mayormente la encefalopatía espongiforme bovina (EBB), puede ser clásica (exposición oral a los priones) o atípica (generación espontánea). En este trabajo nos preguntamos cómo se diferencian las proteínas priónicas de *Homo sapiens* y *Bos taurus* entre especies y dentro de cada especie, comparando secuencias de individuos sanos y enfermos. Analizamos siete secuencias de PRNP (el gen que codifica proteína PrPC) obtenidas de NCBI y Uniprot, que alineamos con los programas MAFFT \[versión:7.526 (2024/Apr/26)\] y Clustal Omega \[versión:1.2.4\]. Después evaluamos la concordancia por columna entre ambos alineamientos y describimos su composición con esl-alistat. En nuestro alineamiento interespecie, los dos métodos produjeron alineamientos casi idénticos, ya que solo una de 264 columnas tuvo una concordancia menor a 0.5. Esa columna corresponde al residuo 92 de la proteína humana, en el límite de la región de octarrepeticiones, una zona que también resulta difícil de alinear en estudios más amplios. La identidad promedio intraespecie fue de 100 % para Bos taurus, y 99.1% para Homo sapiens; en el alineamiento de Clustal con todas las secuencias, Humano-bovino, se tuvo una identidad promedio de 95.1%. Las diferencias entre especies se concentraron en los primeros aminoácidos y alrededor de la posición 95 a la 104. Dentro de cada especie, \[describir si aparecen E200K, D178N, M129V o E211K\]. Por el tamaño de la muestra, estos resultados son descriptivos.
 
 # 3. Diagrama de flujo
 
 ```{mermaid}
 %%| label: fig-pipeline
-%%| fig-cap: "Flujo de trabajo del análisis intraespecífico e interespecífico de las proteínas priónicas."
+%%| fig-cap: "Flujo de trabajo del análisis de proteínas priónicas."
 
 flowchart TD
 
@@ -115,15 +124,11 @@ flowchart TD
     class D,E,F,G,H,I,G1,G2,H1,H2,I1,I2,J,K,L,M,N,O verde
 ```
 
-acaa952a2e0e008bac6037802ac6d2e60cbbf3cc
+# 4. Documentación del proceso
 
-# 4. Docuementación del proceso y resultados 
+Este proyecto se dividió en tres partes para su ejecución: comparación intraespecie en *Homo sapiens*, comparación intraespecie en *Bos taurus*, y comparación interespecie entre *Homo sapiens* y *Bos taurus*. El objetivo general fue evaluar la identidad entre las secuencias de aminoácidos de la proteína PrP, codificada por el gen PRNP en *Bos taurus* y *Homo sapiens*. A continuación se desglozan detallamente los pasos técnicos que seguimos para cumplir el objetivo general.
 
-Este proyecto se dividió en tres partes para su ejecución: comparación intraespecie en *Homo sapiens*, comparación intraespecie en *Bos taurus*, y comparación interespecie entre *Homo sapiens* y *Bos taurus*.
-
-El objetivo general fue evaluar la identidad entre las secuencias de aminoácidos de la proteína PrP, codificada por el gen PRNP en *Bos taurus* y *Homo sapiens*.
-
-## **2.1. ¿Por qué elegimos esta herramienta y parámetros?**
+## 4.1. ¿Por qué elegimos esta herramienta y parámetros?
 
 Elegimos Clustal Omega y MAFFT porque ambos permiten realizar alineamientos múltiples mediante estrategias computacionales diferentes. El uso de los dos programas nos permite comparar la consistencia de los resultados.
 
@@ -133,19 +138,19 @@ Se realizó un alineamiento múltiple de las secuencias completas, debido a que 
 
 Los parámetros utilizados fueron:
 
-+-----------------------------------+---------------------------------------------------------+
-| Parámetro                         | Justificación                                           |
-+===================================+=========================================================+
-| `--outfmt=clu`                    | Obtener el resultado en formato CLUSTAL.                |
-+-----------------------------------+---------------------------------------------------------+
-| `--maxiterate 1000`               | Permitir hasta 1000 iteraciones de refinamiento.        |
-+-----------------------------------+---------------------------------------------------------+
-| `--threads=1` / `--thread 1`      | Limitar el consumo de recursos del servidor compartido. |
-+-----------------------------------+---------------------------------------------------------+
++------------------------------+---------------------------------------------------------+
+| Parámetro                    | Justificación                                           |
++==============================+=========================================================+
+| `--outfmt=clu`               | Obtener el resultado en formato CLUSTAL.                |
++------------------------------+---------------------------------------------------------+
+| `--maxiterate 1000`          | Permitir hasta 1000 iteraciones de refinamiento.        |
++------------------------------+---------------------------------------------------------+
+| `--threads=1` / `--thread 1` | Limitar el consumo de recursos del servidor compartido. |
++------------------------------+---------------------------------------------------------+
 
 También utilizamos las herramientas SeqKit y Easel para obtener estadísticas descriptivas y T-Coffee para cuantificar el acuerdo entre ambos alineamientos.
 
-## **2.2. Origen y características de los datos**
+## 4.2 Origen y características de los datos
 
 Se analizaron cuatro registros proteicos correspondientes al gen PRNP de *Bos taurus*, obtenidos de la base de datos pública PDB (Protein Data Bank) y UniProt.
 
@@ -186,7 +191,7 @@ Se analizaron tres registros proteicos correspondientes al gen PRNP de *Homo sap
 | Total de aminoácidos | 537 aa                   |
 +----------------------+--------------------------+
 
-## 2.4. Pasos seguidos
+## 4.3 Pasos seguidos
 
 ### Paso 1. Preparación de las secuencias
 
@@ -273,7 +278,9 @@ t_coffee -other_pg aln_compare \
 -al2 alineamientos/PRNP_mafft.fasta
 ```
 
-## 2.5. Resultados
+# 5. Resultados
+
+### Parte 1: alineamiento intraespecie de Bos taurus
 
 ### Parte 2: alineamiento intraespecie de Bos taurus
 
@@ -307,7 +314,7 @@ ggplot(d, aes(columna, acuerdo)) +
 ggsave("resultados/acuerdo.png", width = 8, height = 4, dpi = 300)
 ```
 
-## 2.6. Verificación de los resultados
+## 5.1. Verificación de los resultados
 
 Para comprobar la consistencia de los resultados, se verificó manualmente el número total de residuos:
 
@@ -333,7 +340,19 @@ El resultado esperado es `1`. Una vez confirmado, podrás afirmar que los cuatro
 
 > La visualización del alineamiento en Jalview permite corroborar la conservación completa de las secuencias analizadas. No se observaron sustituciones, inserciones ni deleciones de aminoácidos, lo que coincide con las estadísticas obtenidas mediante Easel y SeqKit.
 
-## 2.7. Discusión
+# 6. Discusión
+
+Discusión y referencias
+
+Interpreten: qué significa el resultado para su pregunta, en términos biológicos o del algoritmo.
+
+Limiten las conclusiones a lo que muestran sus datos. La interpretación es descriptiva: no se pide estadística inferencial.
+
+Discutan las limitaciones del análisis y qué harían después.
+
+Si sus datos o su método vienen de un artículo, comparen su resultado con el de ese artículo.
+
+----------------------------------------------------
 
 Los alineamientos muestran una conservación completa de la secuencia proteica en los registros analizados de *Bos taurus*.
 
@@ -351,53 +370,19 @@ Sin embargo, nuestro análisis presenta algunas limitaciones:
 
 -   No se puede generalizar la ausencia de variación a toda la especie.
 
-## 2.8. ¿El resultado principal contesta la pregunta del criterio 1?
+## 6.1 ¿El resultado principal contesta la pregunta del criterio 1?
 
 Sí, parcialmente. Los alineamientos permitieron determinar que no se detectaron diferencias de aminoácidos entre los cuatro registros de PRNP de *Bos taurus* analizados.
 
-Sin embargo, para responder completamente la pregunta de investigación, es necesario integrar este resultado con los análisis intraespecíficos de *Homo sapiens* y los interespecíficos entre humanos y bovinos.\
+Sin embargo, para responder completamente la pregunta de investigación, es necesario integrar este resultado con los análisis intraespecíficos de *Homo sapiens* y los interespecíficos entre humanos y bovinos.
 
-## Parte 3 del análisis: alineamiento de proteínas de humanos contra vacas.
+### Parte 1: alineamiento intraespecie de Bos taurus
 
-### ¿Por qué elegimos esta herramienta y parámetros?
+### Parte 2: alineamiento intraespecie de Bos taurus
 
-Se eligió un alineamiento múltiple porque la pregunta se centra en determinar la identidad entre varias secuencias.
+### Parte 3 del análisis: alineamiento de proteínas de humanos contra vacas.
 
-### Pasos ejecutados (bien documentados):
-
-1.  Reunir todas las secuencias disponibles para el alineamiento interespecifico.
-
-2.  Ejecutar el alineamiento con ClustalOmega.
-
-3.  Ejecutar el alineamiento con MAFFT.
-
-4.  Observar la composición de ambos alineamientos con esl-alistat.
-
-5.  Comparar los alineamientos con t-coffe.
-
-6.  Visualizar los alineamientos en Jalview.
-
-### ¿El resultado principal contesta la pregunta del criterio 1?
-
-Considero que es una respuesta, aunque tenemos una limitación estadísticamente porque obtuvimos únicamente 7 secuencias en total. Con ambos alineamientos observamos que
-
-# 5. Discusión
-
-Discusión y referencias
-
-Interpreten: qué significa el resultado para su pregunta, en términos biológicos o del algoritmo.
-
-Limiten las conclusiones a lo que muestran sus datos. La interpretación es descriptiva: no se pide estadística inferencial.
-
-Discutan las limitaciones del análisis y qué harían después.
-
-Si sus datos o su método vienen de un artículo, comparen su resultado con el de ese artículo.
-
-# 6. Referencias:
-
-Citen la fuente de los datos, el artículo original de los programas o algoritmos centrales que usaron y al menos 2 referencias adicionales de contexto (mínimo 4 en total).
-
-Todas las referencias van al final, con formato mínimo Autor, Año, Revista, DOI, y citadas en el texto donde las mencionan.
+# 7. Referencias:
 
 -   Sievers, F., Wilm, A., Dineen, D., Gibson, T. J., Karplus, K., Li, W., Lopez, R., McWilliam, H., Remmert, M., Söding, J., Thompson, J. D., & Higgins, D. G. (2011). Fast, scalable generation of high-quality protein multiple sequence alignments using Clustal Omega. *Molecular Systems Biology*, 7, 539. <https://doi.org/10.1038/msb.2011.75>
 
@@ -405,4 +390,6 @@ Todas las referencias van al final, con formato mínimo Autor, Año, Revista, DO
 
 -   Colby, D. W., & Prusiner, S. B. (2011). Prions. *Cold Spring Harbor Perspectives in Biology*, 3(1), a006833. <https://doi.org/10.1101/cshperspect.a006833>
 
--   
+-   Badiola, J. J., & Garcia, A. O. (2022, December). *Encefalopatía espongiforme bovina*. Manual de Veterinaria de MSD. https://www.msdvetmanual.com/es/sistema-nervioso/encefalopat%C3%ADa-espongiforme-bovina/encefalopat%C3%ADa-espongiforme-bovina
+
+-   Wulf, M.-A., Senatore, A., & Aguzzi, A. (2017). The biological function of the cellular prion protein: An update. *BMC Biology*, *15*(1). https://doi.org/10.1186/s12915-017-0375-5
