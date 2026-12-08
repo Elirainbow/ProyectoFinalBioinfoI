@@ -47,4 +47,27 @@ Los resultados se encuentran almacenados en `data/checksums.md5`.
 
 Los registros de las bases de datos no representan necesariamente individuos biológicos independientes. No se dispone de información clínica suficiente para clasificar todos los registros como procedentes de individuos sanos o enfermos.
 
-Los registros estructurales de PDB presentan longitudes inferiores a las proteínas precursoras completas, lo que debe considerarse durante la interpretación de los alineamientos.
+Los registros estructurales de PDB presentan longitudes inferiores a
+las proteínas precursoras completas, lo que debe considerarse durante la
+interpretación de los alineamientos.
+
+
+| Columna | Significado |
+|--------|--------|
+| `columna` | Posición dentro del alineamiento de Clustal Omega. |
+| `pos_NP_000302.1` | Posición correspondiente en la secuencia humana de referencia. |
+| `n_residuos` | Número de residuos presentes en esa columna. |
+| `n_pares` | Número de pares de residuos comparables. |
+| `pares_concordantes` | Pares que también aparecen alineados en MAFFT. |
+| `acuerdo` | Proporción de pares concordantes. |
+
+
+## Características de los datos
+
+Se analizaron siete registros proteicos correspondientes a PrP: cuatro de *Bos taurus* y tres de *Homo sapiens*. Las secuencias fueron obtenidas de NCBI RefSeq, UniProt y Protein Data Bank (PDB).
+
+Los cuatro registros bovinos presentaron una longitud de 264 aminoácidos, mientras que los registros humanos presentaron longitudes de 253 y 142 aminoácidos. En conjunto, se analizaron 1593 residuos de aminoácidos.
+
+La procedencia, las accesiones, las fechas de descarga y los checksums de los archivos se encuentran documentados en `data/README.md` y `data/checksums.md5`.
+
+Debe considerarse que las secuencias procedentes de diferentes bases de datos no necesariamente corresponden a individuos independientes. Por esta razón, el análisis se realizó de manera descriptiva y no pretende representar toda la variabilidad genética de las poblaciones humanas y bovinas.
