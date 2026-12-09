@@ -1,34 +1,62 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.10.18">
+<meta name="generator" content="quarto-1.7.32">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
+<meta name="author" content="Angel Alonso Garcia Ramirez">
 <meta name="author" content="Elizabeth Jiménez Meráz">
 <meta name="author" content="Fernanda Venegas García">
-<meta name="author" content="Angel Alonso Garcia Ramirez">
-<meta name="dcterms.date" content="2026-12-04">
 
 <title>Proyecto Final de Bioinformática I</title>
 <style>
-/* Default styles provided by pandoc.
-** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
-*/
+code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: 1.5em;}
-div.column{flex: auto;}
-@media screen {
-div.columns{gap: min(4vw, 1.5em);}
-div.column{overflow-x: auto;}
-}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
   width: 0.8em;
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
 </style>
 
@@ -40,10 +68,10 @@ ul.task-list li input[type="checkbox"] {
 <script src="ProyectoFinalBioinfoI_files/libs/quarto-html/tippy.umd.min.js"></script>
 <script src="ProyectoFinalBioinfoI_files/libs/quarto-html/anchor.min.js"></script>
 <link href="ProyectoFinalBioinfoI_files/libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="ProyectoFinalBioinfoI_files/libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="ProyectoFinalBioinfoI_files/libs/quarto-html/quarto-syntax-highlighting-37eea08aefeeee20ff55810ff984fec1.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="ProyectoFinalBioinfoI_files/libs/bootstrap/bootstrap.min.js"></script>
 <link href="ProyectoFinalBioinfoI_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="ProyectoFinalBioinfoI_files/libs/bootstrap/bootstrap-50a176f66ba6707e1daa1ee2e129b6c4.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="ProyectoFinalBioinfoI_files/libs/bootstrap/bootstrap-9ba9296fc40fc36ea643df8ea194cb88.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script src="ProyectoFinalBioinfoI_files/libs/quarto-diagram/mermaid.min.js"></script>
 <script src="ProyectoFinalBioinfoI_files/libs/quarto-diagram/mermaid-init.js"></script>
 <link href="ProyectoFinalBioinfoI_files/libs/quarto-diagram/mermaid.css" rel="stylesheet">
@@ -56,36 +84,24 @@ ul.task-list li input[type="checkbox"] {
 <div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
 <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
   <nav id="TOC" role="doc-toc" class="toc-active">
-    <h2 id="toc-title">Table of contents</h2>
+    <h2 id="toc-title">Tabla de contenidos</h2>
    
   <ul>
-  <li><a href="#pregunta-alcance-y-datos" id="toc-pregunta-alcance-y-datos" class="nav-link active" data-scroll-target="#pregunta-alcance-y-datos">1. Pregunta, alcance y datos</a>
+  <li><a href="#pregunta-alcance-y-datos." id="toc-pregunta-alcance-y-datos." class="nav-link active" data-scroll-target="#pregunta-alcance-y-datos.">1. Pregunta, alcance y datos.</a>
   <ul class="collapse">
   <li><a href="#a-pregunta-biológica" id="toc-a-pregunta-biológica" class="nav-link" data-scroll-target="#a-pregunta-biológica">a) Pregunta biológica</a></li>
   <li><a href="#b-cómo-se-relaciona-el-proyecto-con-lo-que-vimos-durante-el-curso" id="toc-b-cómo-se-relaciona-el-proyecto-con-lo-que-vimos-durante-el-curso" class="nav-link" data-scroll-target="#b-cómo-se-relaciona-el-proyecto-con-lo-que-vimos-durante-el-curso">b) ¿Cómo se relaciona el proyecto con lo que vimos durante el curso?</a></li>
-  <li><a href="#c-datos" id="toc-c-datos" class="nav-link" data-scroll-target="#c-datos">c) Datos:</a>
-  <ul class="collapse">
-  <li><a href="#tamaño-de-los-datos" id="toc-tamaño-de-los-datos" class="nav-link" data-scroll-target="#tamaño-de-los-datos">Tamaño de los datos:</a></li>
-  <li><a href="#qué-tablas-van-a-procesar-en-r" id="toc-qué-tablas-van-a-procesar-en-r" class="nav-link" data-scroll-target="#qué-tablas-van-a-procesar-en-r">Qué tablas van a procesar en R:</a></li>
-  </ul></li>
+  <li><a href="#c-datos" id="toc-c-datos" class="nav-link" data-scroll-target="#c-datos">c) Datos:</a></li>
   <li><a href="#d-qué-comparación-o-resumen-contesta-su-pregunta" id="toc-d-qué-comparación-o-resumen-contesta-su-pregunta" class="nav-link" data-scroll-target="#d-qué-comparación-o-resumen-contesta-su-pregunta">d) ¿Qué comparación o resumen contesta su pregunta?</a></li>
-  <li><a href="#e-enlace-al-repositorio" id="toc-e-enlace-al-repositorio" class="nav-link" data-scroll-target="#e-enlace-al-repositorio">e) Enlace al repositorio:</a></li>
+  <li><a href="#e-link-al-repositorio" id="toc-e-link-al-repositorio" class="nav-link" data-scroll-target="#e-link-al-repositorio">e) Link al repositorio:</a></li>
   </ul></li>
   <li><a href="#abstract" id="toc-abstract" class="nav-link" data-scroll-target="#abstract">2. Abstract</a></li>
   <li><a href="#diagrama-de-flujo" id="toc-diagrama-de-flujo" class="nav-link" data-scroll-target="#diagrama-de-flujo">3. Diagrama de flujo</a></li>
-  <li><a href="#docuementación-del-proceso-y-resultados-por-cada-parte-del-análisis" id="toc-docuementación-del-proceso-y-resultados-por-cada-parte-del-análisis" class="nav-link" data-scroll-target="#docuementación-del-proceso-y-resultados-por-cada-parte-del-análisis">4. Docuementación del proceso y resultados por cada parte del análisis</a>
+  <li><a href="#docuementación-del-proceso" id="toc-docuementación-del-proceso" class="nav-link" data-scroll-target="#docuementación-del-proceso">4. Docuementación del proceso</a>
   <ul class="collapse">
-  <li><a href="#parte-1-del-análisis-alineamiento-de-proteínas-de-humanos." id="toc-parte-1-del-análisis-alineamiento-de-proteínas-de-humanos." class="nav-link" data-scroll-target="#parte-1-del-análisis-alineamiento-de-proteínas-de-humanos.">Parte 1 del análisis: alineamiento de proteínas de humanos.</a>
-  <ul class="collapse">
-  <li><a href="#por-qué-elegimos-esta-herramienta-y-parámetros" id="toc-por-qué-elegimos-esta-herramienta-y-parámetros" class="nav-link" data-scroll-target="#por-qué-elegimos-esta-herramienta-y-parámetros">¿Por qué elegimos esta herramienta y parámetros?</a></li>
-  <li><a href="#pasos-seguidos-bien-documentados" id="toc-pasos-seguidos-bien-documentados" class="nav-link" data-scroll-target="#pasos-seguidos-bien-documentados">Pasos seguidos (bien documentados):</a></li>
-  <li><a href="#el-resultado-principal-contesta-la-pregunta-del-criterio-1" id="toc-el-resultado-principal-contesta-la-pregunta-del-criterio-1" class="nav-link" data-scroll-target="#el-resultado-principal-contesta-la-pregunta-del-criterio-1">¿El resultado principal contesta la pregunta del criterio 1?</a></li>
-  </ul></li>
-  <li><a href="#parte-2-del-análisis-alineamiento-de-proteínas-de-vacas." id="toc-parte-2-del-análisis-alineamiento-de-proteínas-de-vacas." class="nav-link" data-scroll-target="#parte-2-del-análisis-alineamiento-de-proteínas-de-vacas.">Parte 2 del análisis: alineamiento de proteínas de vacas.</a></li>
-  <li><a href="#objetivo" id="toc-objetivo" class="nav-link" data-scroll-target="#objetivo"><strong>2.1. Objetivo</strong></a></li>
-  <li><a href="#por-qué-elegimos-esta-herramienta-y-parámetros-1" id="toc-por-qué-elegimos-esta-herramienta-y-parámetros-1" class="nav-link" data-scroll-target="#por-qué-elegimos-esta-herramienta-y-parámetros-1"><strong>2.2. ¿Por qué elegimos esta herramienta y parámetros?</strong></a></li>
-  <li><a href="#origen-y-características-de-los-datos" id="toc-origen-y-características-de-los-datos" class="nav-link" data-scroll-target="#origen-y-características-de-los-datos"><strong>2.3. Origen y características de los datos</strong></a></li>
-  <li><a href="#pasos-seguidos-bien-documentados-1" id="toc-pasos-seguidos-bien-documentados-1" class="nav-link" data-scroll-target="#pasos-seguidos-bien-documentados-1">2.4. Pasos seguidos (bien documentados)</a>
+  <li><a href="#por-qué-elegimos-esta-herramienta-y-parámetros" id="toc-por-qué-elegimos-esta-herramienta-y-parámetros" class="nav-link" data-scroll-target="#por-qué-elegimos-esta-herramienta-y-parámetros"><strong>4.1. ¿Por qué elegimos esta herramienta y parámetros?</strong></a></li>
+  <li><a href="#origen-y-características-de-los-datos" id="toc-origen-y-características-de-los-datos" class="nav-link" data-scroll-target="#origen-y-características-de-los-datos"><strong>4.2 Origen y características de los datos</strong></a></li>
+  <li><a href="#pasos-seguidos" id="toc-pasos-seguidos" class="nav-link" data-scroll-target="#pasos-seguidos">4.3 Pasos seguidos</a>
   <ul class="collapse">
   <li><a href="#paso-1.-preparación-de-las-secuencias" id="toc-paso-1.-preparación-de-las-secuencias" class="nav-link" data-scroll-target="#paso-1.-preparación-de-las-secuencias">Paso 1. Preparación de las secuencias</a></li>
   <li><a href="#paso-2.-alineamiento-con-clustal-omega" id="toc-paso-2.-alineamiento-con-clustal-omega" class="nav-link" data-scroll-target="#paso-2.-alineamiento-con-clustal-omega">Paso 2. Alineamiento con Clustal Omega</a></li>
@@ -93,19 +109,24 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#paso-4.-obtención-de-estadísticas" id="toc-paso-4.-obtención-de-estadísticas" class="nav-link" data-scroll-target="#paso-4.-obtención-de-estadísticas">Paso 4. Obtención de estadísticas</a></li>
   <li><a href="#paso-5.-comparación-de-los-alineamientos" id="toc-paso-5.-comparación-de-los-alineamientos" class="nav-link" data-scroll-target="#paso-5.-comparación-de-los-alineamientos">Paso 5. Comparación de los alineamientos</a></li>
   </ul></li>
-  <li><a href="#resultados" id="toc-resultados" class="nav-link" data-scroll-target="#resultados">2.5. Resultados</a></li>
-  <li><a href="#verificación-de-los-resultados" id="toc-verificación-de-los-resultados" class="nav-link" data-scroll-target="#verificación-de-los-resultados">2.6. Verificación de los resultados</a></li>
-  <li><a href="#discusión" id="toc-discusión" class="nav-link" data-scroll-target="#discusión">2.7. Discusión</a></li>
-  <li><a href="#el-resultado-principal-contesta-la-pregunta-del-criterio-1-1" id="toc-el-resultado-principal-contesta-la-pregunta-del-criterio-1-1" class="nav-link" data-scroll-target="#el-resultado-principal-contesta-la-pregunta-del-criterio-1-1">2.8. ¿El resultado principal contesta la pregunta del criterio 1?</a></li>
-  <li><a href="#parte-3-del-análisis-alineamiento-de-proteínas-de-humanos-contra-vacas." id="toc-parte-3-del-análisis-alineamiento-de-proteínas-de-humanos-contra-vacas." class="nav-link" data-scroll-target="#parte-3-del-análisis-alineamiento-de-proteínas-de-humanos-contra-vacas.">Parte 3 del análisis: alineamiento de proteínas de humanos contra vacas.</a>
+  </ul></li>
+  <li><a href="#resultados" id="toc-resultados" class="nav-link" data-scroll-target="#resultados">5. Resultados</a>
   <ul class="collapse">
-  <li><a href="#por-qué-elegimos-esta-herramienta-y-parámetros-2" id="toc-por-qué-elegimos-esta-herramienta-y-parámetros-2" class="nav-link" data-scroll-target="#por-qué-elegimos-esta-herramienta-y-parámetros-2">¿Por qué elegimos esta herramienta y parámetros?</a></li>
-  <li><a href="#pasos-ejecutados-bien-documentados" id="toc-pasos-ejecutados-bien-documentados" class="nav-link" data-scroll-target="#pasos-ejecutados-bien-documentados">Pasos ejecutados (bien documentados):</a></li>
-  <li><a href="#el-resultado-principal-contesta-la-pregunta-del-criterio-1-2" id="toc-el-resultado-principal-contesta-la-pregunta-del-criterio-1-2" class="nav-link" data-scroll-target="#el-resultado-principal-contesta-la-pregunta-del-criterio-1-2">¿El resultado principal contesta la pregunta del criterio 1?</a></li>
+  <li><a href="#parte-1-alineamiento-intraespecie-de-bos-taurus" id="toc-parte-1-alineamiento-intraespecie-de-bos-taurus" class="nav-link" data-scroll-target="#parte-1-alineamiento-intraespecie-de-bos-taurus">Parte 1: alineamiento intraespecie de Bos taurus</a></li>
+  <li><a href="#parte-2-alineamiento-intraespecie-de-bos-taurus" id="toc-parte-2-alineamiento-intraespecie-de-bos-taurus" class="nav-link" data-scroll-target="#parte-2-alineamiento-intraespecie-de-bos-taurus">Parte 2: alineamiento intraespecie de Bos taurus</a></li>
+  <li><a href="#parte-3-alineamiento-interespecie." id="toc-parte-3-alineamiento-interespecie." class="nav-link" data-scroll-target="#parte-3-alineamiento-interespecie.">Parte 3: alineamiento interespecie.</a></li>
+  <li><a href="#verificación-de-los-resultados" id="toc-verificación-de-los-resultados" class="nav-link" data-scroll-target="#verificación-de-los-resultados">2.6. Verificación de los resultados</a></li>
+  </ul></li>
+  <li><a href="#discusión" id="toc-discusión" class="nav-link" data-scroll-target="#discusión">6. Discusión</a>
+  <ul class="collapse">
+  <li><a href="#el-resultado-principal-contesta-la-pregunta-del-criterio-1" id="toc-el-resultado-principal-contesta-la-pregunta-del-criterio-1" class="nav-link" data-scroll-target="#el-resultado-principal-contesta-la-pregunta-del-criterio-1">6.1 ¿El resultado principal contesta la pregunta del criterio 1?</a>
+  <ul class="collapse">
+  <li><a href="#parte-1-alineamiento-intraespecie-de-bos-taurus-1" id="toc-parte-1-alineamiento-intraespecie-de-bos-taurus-1" class="nav-link" data-scroll-target="#parte-1-alineamiento-intraespecie-de-bos-taurus-1">Parte 1: alineamiento intraespecie de Bos taurus</a></li>
+  <li><a href="#parte-2-alineamiento-intraespecie-de-bos-taurus-1" id="toc-parte-2-alineamiento-intraespecie-de-bos-taurus-1" class="nav-link" data-scroll-target="#parte-2-alineamiento-intraespecie-de-bos-taurus-1">Parte 2: alineamiento intraespecie de Bos taurus</a></li>
+  <li><a href="#parte-3-del-análisis-alineamiento-de-proteínas-de-humanos-contra-vacas." id="toc-parte-3-del-análisis-alineamiento-de-proteínas-de-humanos-contra-vacas." class="nav-link" data-scroll-target="#parte-3-del-análisis-alineamiento-de-proteínas-de-humanos-contra-vacas.">Parte 3 del análisis: alineamiento de proteínas de humanos contra vacas.</a></li>
   </ul></li>
   </ul></li>
-  <li><a href="#discusión-1" id="toc-discusión-1" class="nav-link" data-scroll-target="#discusión-1">5. Discusión</a></li>
-  <li><a href="#referencias" id="toc-referencias" class="nav-link" data-scroll-target="#referencias">6. Referencias:</a></li>
+  <li><a href="#referencias" id="toc-referencias" class="nav-link" data-scroll-target="#referencias">7. Referencias:</a></li>
   </ul>
 </nav>
 </div>
@@ -121,18 +142,18 @@ ul.task-list li input[type="checkbox"] {
 <div class="quarto-title-meta">
 
     <div>
-    <div class="quarto-title-meta-heading">Authors</div>
+    <div class="quarto-title-meta-heading">Autores/as</div>
     <div class="quarto-title-meta-contents">
+             <p>Angel Alonso Garcia Ramirez </p>
              <p>Elizabeth Jiménez Meráz </p>
              <p>Fernanda Venegas García </p>
-             <p>Angel Alonso Garcia Ramirez </p>
           </div>
   </div>
     
     <div>
-    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-heading">Fecha de publicación</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">December 4, 2026</p>
+      <p class="date">6 de diciembre de 2026</p>
     </div>
   </div>
   
@@ -144,46 +165,48 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<section id="pregunta-alcance-y-datos" class="level1">
-<h1>1. Pregunta, alcance y datos</h1>
+<section id="pregunta-alcance-y-datos." class="level1">
+<h1>1. Pregunta, alcance y datos.</h1>
 <section id="a-pregunta-biológica" class="level2">
 <h2 class="anchored" data-anchor-id="a-pregunta-biológica">a) Pregunta biológica</h2>
+<p>¿Por qué surgió la pregunta?</p>
+<p>Los priones, mayormente y originalmente representados como la proteína PrP-Sc, son proteínas mal plegadas que causan enfermedades o daño en el organismo, y que tienen la capacidad de esparcir la enfermedad estimulando a proteínas al rededor suyo para que también cambien a un plegamiento patogénico. A pesar de su patogenicidad, esta proteína se encuentra altamente conservada en mamíferos, lo que sugiere una función que la ha exhortado de la eliminación evolutiva. Actualmente se tienen varias hipótesis de su función en el organismo, sin embargo, la evidencia más sólida vincula a PrPC con la formación y el mantenimiento de la mielina.</p>
+<p>En humanos, se ha identificado múltiples motivos por los que se presentan las enfermedades priónicas: contacto con priones o carne infectada, un plegamiento espontáneo o mutaciones en el gen que codifica las proteínas priónicas. Para la enfermedad de Creutzfeldt–Jakob y en el Insomnio Fatal se tienen hipótesis de plegamiento aparentemente espontáneo en algunos casos, aunque existen otros donde se presentan como la enfermedad familiar de Creutzfeldt–Jakob (fCJD) y el insomnio familiar fatal (FFI), que se relacionan con mutaciones identificadas, y junto con el síndrome de Gerstmann–Straüssler–Scheinker (GSS) - también relacionado a mutaciones genéticas - se diagnostican por sus síntomas. Otro motivo es el consumo de otros individuos (humanos o bovinos, donde cuando es por bovinos se denomina variante de CDJ) cuya carne contiene priones. Un caso muy particular de este tipo de prácticas es el canibalismo ritual practicado por el pueblo Fore de las tierras altas de Nueva Guinea, donde se produce el Kuru al comer los cerebros infectados de sus parientes fallecidos en un intento por inmortalizarlos. Finalmente, puede suceder que la enfermedad se produzca dentro de un entorno médico por tejidos (como la hormona del crecimiento de humano) o equipo infectado, en cuyo caso se denomina Enfermedad de Creutzfeldt–Jakob iatrogénica. (Cold Spring Harb Perspect Biol 2011;3:a006833).</p>
+<p>En bovinos (<em>Bos taurus</em> o vacas), se conoce principalmente la encefalopatía espongiforme bovina (EEB), que se origina por la acumulación de priones en el sistema nervioso central y el posterior deterioro neurológico progresivo. Se suele distinguir en dos formas principales: la EBB clásica, donde el ganado consume los priones, y la EBB atípica, donde los priones se generan espontáneamente en el animal. Como se mencionó antes, esta es una enfermedad zoonótica que causa una variante de la enfermedad de Creutzfeldt-Jakob (vECJ) en humanos.</p>
+<p>Dada la importancia en la industria ganadera y en la salud de de múltiples animales humanos y no humanos, hasta ahora se ha hecho investigación amplia de las proteínas PrPSc y su respectivo gen en múltiples especies. Nuestro equipo justifica la elección de este tema porque sabemos que existen diferencias entre individuos de la misma especie y entre especies, que afectan la susceptibilidad a las enfermedades priónicas, o incluso pueden resultar siendo una barrera que evita el contagio entre especies (Cold Spring Harb Perspect Biol 2011). La pregunta que nos hicimos, y que justo está relacionada a las barreras intra e interespecíficas que pueden existir para el contagio de enfermedades priónicas es: ¿Cómo se diferencían intra e interespecíficamente las proteínas priónicas de Bos taurus y Homo sapiens?</p>
+<p>Nuesta hipótesis, basada en revisión de literatura, es que las proteínas priónicas varían entre especies, mientras que en los individuos de una misma especie, solo ocurren cambios en sustituciones puntuales, lo que forma barreras para las enfermedades y cambios que la proteína priónica pueda generar de una especie a otra</p>
 </section>
 <section id="b-cómo-se-relaciona-el-proyecto-con-lo-que-vimos-durante-el-curso" class="level2">
 <h2 class="anchored" data-anchor-id="b-cómo-se-relaciona-el-proyecto-con-lo-que-vimos-durante-el-curso">b) ¿Cómo se relaciona el proyecto con lo que vimos durante el curso?</h2>
+<p>Git: Para llevar el control de las versiones y desarrollo colaborativo del proyecto.</p>
+<p>RStudio: Documentar el proceso y resultados del proyecto</p>
+<p>Alineamiento de secuencias, ClustalOmega, MAFFT: Para comparar las secuencias de proteínas priónicas entre humano-humano, bovino-bovino, humano-bovino</p>
+<p>Bases de datos biológicas: Para obtener las secuencias y datos que usamos en el proyecto.</p>
 </section>
 <section id="c-datos" class="level2">
 <h2 class="anchored" data-anchor-id="c-datos">c) Datos:</h2>
 <p>Los datos fueron obtenidos de:</p>
 <p>NCBI</p>
 <p>PDB</p>
-<p>En total se reunieron 7 secuencias, las cuales se encuentran almacenadas en la carpeta /data de este repositorio.</p>
-<section id="tamaño-de-los-datos" class="level3">
-<h3 class="anchored" data-anchor-id="tamaño-de-los-datos">Tamaño de los datos:</h3>
-<p>Para este proyecto no trabajamos con tablas de datos, por lo que no tenemos un tamaño de estos. Sin embargo, sobre el peso de nuestras secuencias por separado, podemos decir que varían en un rango de 181B - 352B.</p>
-</section>
-<section id="qué-tablas-van-a-procesar-en-r" class="level3">
-<h3 class="anchored" data-anchor-id="qué-tablas-van-a-procesar-en-r">Qué tablas van a procesar en R:</h3>
-<p>No procesaremos tablas para este proyecto. Únicamente uniremos las secuencias en archivos determinados para cada uno de los 3 análisis que haremos.</p>
-</section>
+<p>En total se reunieron 7 secuencias de proteínas (4 de proteínas priónicas de Bos taurus, 3 de proteínas priónicas de Homo sapiens), las cuales se encuentran almacenadas en la carpeta <em>/data</em> de este repositorio de GitHub.</p>
+<p>Tamaño de los datos:</p>
+<p>Para este proyecto trabajamos con archivos fasta en lugar de procesar tablas de datos, por lo que no podemos reportar dimensiones. Sin embargo, sobre el peso de nuestras secuencias por separado, podemos decir que varían en un rango de 181B - 352B, y unidas pesan 2kB.</p>
 </section>
 <section id="d-qué-comparación-o-resumen-contesta-su-pregunta" class="level2">
 <h2 class="anchored" data-anchor-id="d-qué-comparación-o-resumen-contesta-su-pregunta">d) ¿Qué comparación o resumen contesta su pregunta?</h2>
 <p>Lo que haremos será comparar múltiples secuencias de humanos y bovinos de la siguiente forma:</p>
-<ol type="1">
-<li>Humanos vs humanos: 1 secuencia de humano sano y 2 secuencias de humano con enfermedad asociada a priones.</li>
-<li>Bovinos vs bovinos: 4 secuencias de bovinos con enfermedad asociada a priones.</li>
-<li>Bovinos vs humanos: 7 secuencias en total: las utilizadas en los dos análisis anteriores.</li>
-</ol>
+<p>Humanos vs humanos: 1 secuencia de humano sano y 2 secuencias de humano con enfermedad asociada a priones.</p>
+<p>Bovinos vs bovinos: 4 secuencias de bovinos con enfermedad asociada a priones.</p>
+<p>Bovinos vs humanos: 7 secuencias en total: las utilizadas en los dos análisis anteriores.</p>
 </section>
-<section id="e-enlace-al-repositorio" class="level2">
-<h2 class="anchored" data-anchor-id="e-enlace-al-repositorio">e) Enlace al repositorio:</h2>
+<section id="e-link-al-repositorio" class="level2">
+<h2 class="anchored" data-anchor-id="e-link-al-repositorio">e) Link al repositorio:</h2>
 <p><a href="https://github.com/Elirainbow/ProyectoFinalBioinfoI.git" class="uri">https://github.com/Elirainbow/ProyectoFinalBioinfoI.git</a></p>
 </section>
 </section>
 <section id="abstract" class="level1">
 <h1>2. Abstract</h1>
-<p>HEAD Las enfermedades priónicas ocurren cuando la proteína priónica celular (PrPC) adopta una conformación anómala (PrPSc) capaz de propagarse. En humanos pueden ser esporádicas, hereditarias o adquiridas, y en bovinos se describió la variante heredable E211K, análoga a la mutación humana E200K. En este trabajo nos preguntamos cómo se diferencian las proteínas priónicas de <em>Homo sapiens</em> y <em>Bos taurus</em> entre especies y dentro de cada especie, comparando secuencias de individuos sanos y enfermos. Analizamos siete secuencias de PRNP obtenidas de [base de datos] ([accesiones]), que alineamos con MAFFT [versión] y Clustal Omega [versión]. Después evaluamos la concordancia por columna entre ambos alineamientos y describimos su composición con esl-alistat. Los dos métodos produjeron alineamientos casi idénticos, ya que solo una de 264 columnas tuvo una concordancia menor a 0.5. Esa columna corresponde al residuo 92 de la proteína humana, en el límite de la región de octarrepeticiones, una zona que también resulta difícil de alinear en estudios más amplios. La identidad promedio fue de [X] %, y las diferencias entre especies se concentraron en [región]. Dentro de cada especie, [describir si aparecen E200K, D178N, M129V o E211K]. Por el tamaño de la muestra, estos resultados son descriptivos.</p>
+<p>Las enfermedades priónicas ocurren cuando la proteína priónica celular (PrPC) adopta una conformación anómala (PrPSc) capaz de propagarse. En humanos pueden ser esporádicas, hereditarias o adquiridas, y en bovinos, donde se se conoce mayormente la encefalopatía espongiforme bovina (EBB), puede ser clásica (exposición oral a los priones) o atípica (generación espontánea). En este trabajo nos preguntamos cómo se diferencian las proteínas priónicas de <em>Homo sapiens</em> y <em>Bos taurus</em> entre especies y dentro de cada especie, comparando secuencias de individuos sanos y enfermos. Analizamos siete secuencias de PRNP (el gen que codifica proteína PrPC) obtenidas de NCBI y Uniprot, que alineamos con los programas MAFFT [versión:7.526 (2024/Apr/26)] y Clustal Omega [versión:1.2.4]. Después evaluamos la concordancia por columna entre ambos alineamientos y describimos su composición con esl-alistat. En nuestro alineamiento interespecie, los dos métodos produjeron alineamientos casi idénticos, ya que solo una de 264 columnas tuvo una concordancia menor a 0.5. Esa columna corresponde al residuo 92 de la proteína humana, en el límite de la región de octarrepeticiones, una zona que también resulta difícil de alinear en estudios más amplios. La identidad promedio intraespecie fue de 100 % para Bos taurus, y 99.1% para Homo sapiens; en el alineamiento de Clustal con todas las secuencias, Humano-bovino, se tuvo una identidad promedio de 95.1%. Las diferencias entre especies se concentraron en los primeros aminoácidos y alrededor de la posición 95 a la 104. Dentro de cada especie, [describir si aparecen E200K, D178N, M129V o E211K]. Por el tamaño de la muestra, estos resultados son descriptivos.</p>
 </section>
 <section id="diagrama-de-flujo" class="level1">
 <h1>3. Diagrama de flujo</h1>
@@ -242,45 +265,26 @@ ul.task-list li input[type="checkbox"] {
 </div>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-pipeline-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;1: Flujo de trabajo del análisis intraespecífico e interespecífico de las proteínas priónicas.
+Figura&nbsp;1: Flujo de trabajo del análisis intraespecífico e interespecífico de las proteínas priónicas.
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
-<p>acaa952a2e0e008bac6037802ac6d2e60cbbf3cc</p>
 </section>
-<section id="docuementación-del-proceso-y-resultados-por-cada-parte-del-análisis" class="level1">
-<h1>4. Docuementación del proceso y resultados por cada parte del análisis</h1>
-<section id="parte-1-del-análisis-alineamiento-de-proteínas-de-humanos." class="level2">
-<h2 class="anchored" data-anchor-id="parte-1-del-análisis-alineamiento-de-proteínas-de-humanos.">Parte 1 del análisis: alineamiento de proteínas de humanos.</h2>
-<section id="por-qué-elegimos-esta-herramienta-y-parámetros" class="level3">
-<h3 class="anchored" data-anchor-id="por-qué-elegimos-esta-herramienta-y-parámetros">¿Por qué elegimos esta herramienta y parámetros?</h3>
-</section>
-<section id="pasos-seguidos-bien-documentados" class="level3">
-<h3 class="anchored" data-anchor-id="pasos-seguidos-bien-documentados">Pasos seguidos (bien documentados):</h3>
-</section>
-<section id="el-resultado-principal-contesta-la-pregunta-del-criterio-1" class="level3">
-<h3 class="anchored" data-anchor-id="el-resultado-principal-contesta-la-pregunta-del-criterio-1">¿El resultado principal contesta la pregunta del criterio 1?</h3>
-</section>
-</section>
-<section id="parte-2-del-análisis-alineamiento-de-proteínas-de-vacas." class="level2">
-<h2 class="anchored" data-anchor-id="parte-2-del-análisis-alineamiento-de-proteínas-de-vacas.">Parte 2 del análisis: alineamiento de proteínas de vacas.</h2>
-</section>
-<section id="objetivo" class="level2">
-<h2 class="anchored" data-anchor-id="objetivo"><strong>2.1. Objetivo</strong></h2>
-<p>Evaluar la conservación de la secuencia de aminoácidos de la proteína PrP, codificada por el gen PRNP de <em>Bos taurus</em>, mediante alineamientos múltiples, para identificar posibles diferencias intraespecíficas.</p>
-</section>
-<section id="por-qué-elegimos-esta-herramienta-y-parámetros-1" class="level2">
-<h2 class="anchored" data-anchor-id="por-qué-elegimos-esta-herramienta-y-parámetros-1"><strong>2.2. ¿Por qué elegimos esta herramienta y parámetros?</strong></h2>
+<section id="docuementación-del-proceso" class="level1">
+<h1>4. Docuementación del proceso</h1>
+<p>Este proyecto se dividió en tres partes para su ejecución: comparación intraespecie en <em>Homo sapiens</em>, comparación intraespecie en <em>Bos taurus</em>, y comparación interespecie entre <em>Homo sapiens</em> y <em>Bos taurus</em>. El objetivo general fue evaluar la identidad entre las secuencias de aminoácidos de la proteína PrP, codificada por el gen PRNP en <em>Bos taurus</em> y <em>Homo sapiens</em>. A continuación se desglozan detallamente los pasos técnicos que seguimos para cumplir el objetivo general.</p>
+<section id="por-qué-elegimos-esta-herramienta-y-parámetros" class="level2">
+<h2 class="anchored" data-anchor-id="por-qué-elegimos-esta-herramienta-y-parámetros"><strong>4.1. ¿Por qué elegimos esta herramienta y parámetros?</strong></h2>
 <p>Elegimos Clustal Omega y MAFFT porque ambos permiten realizar alineamientos múltiples mediante estrategias computacionales diferentes. El uso de los dos programas nos permite comparar la consistencia de los resultados.</p>
 <p>Clustal Omega emplea un alineamiento progresivo basado en perfiles y modelos ocultos de Márkov (HMM), mientras que en MAFFT utilizamos la estrategia L-INS-i, que incorpora información de alineamientos locales por pares y refinamiento iterativo.</p>
 <p>Se realizó un alineamiento múltiple de las secuencias completas, debido a que buscábamos evaluar la conservación a lo largo de toda la proteína.</p>
 <p>Los parámetros utilizados fueron:</p>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
+<col style="width: 34%">
+<col style="width: 65%">
 </colgroup>
 <thead>
 <tr class="header">
@@ -306,8 +310,8 @@ Figure&nbsp;1: Flujo de trabajo del análisis intraespecífico e interespecífic
 <p>También utilizamos las herramientas SeqKit y Easel para obtener estadísticas descriptivas y T-Coffee para cuantificar el acuerdo entre ambos alineamientos.</p>
 </section>
 <section id="origen-y-características-de-los-datos" class="level2">
-<h2 class="anchored" data-anchor-id="origen-y-características-de-los-datos"><strong>2.3. Origen y características de los datos</strong></h2>
-<p>Se analizaron cuatro registros proteicos correspondientes al gen PRNP de <em>Bos taurus</em>, obtenidos de bases de datos públicas.</p>
+<h2 class="anchored" data-anchor-id="origen-y-características-de-los-datos"><strong>4.2 Origen y características de los datos</strong></h2>
+<p>Se analizaron cuatro registros proteicos correspondientes al gen PRNP de <em>Bos taurus</em>, obtenidos de la base de datos pública PDB (Protein Data Bank) y UniProt.</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -350,17 +354,71 @@ Figure&nbsp;1: Flujo de trabajo del análisis intraespecífico e interespecífic
 </tr>
 </tbody>
 </table>
+<p>Se analizaron tres registros proteicos correspondientes al gen PRNP de <em>Homo sapiens</em>, obtenidos de las bases de datos públicas NCBI (National Center for Biotechnology Information) y PDB (Protein Data Bank).</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 31%">
+<col style="width: 37%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Característica</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Organismo</td>
+<td><em>Homo sapiens</em></td>
+</tr>
+<tr class="even">
+<td>Gen</td>
+<td>PRNP</td>
+</tr>
+<tr class="odd">
+<td>Proteína</td>
+<td>PrP</td>
+</tr>
+<tr class="even">
+<td>Tipo de dato</td>
+<td>Secuencia de aminoácidos</td>
+</tr>
+<tr class="odd">
+<td>Formato</td>
+<td>FASTA</td>
+</tr>
+<tr class="even">
+<td>Número de registros</td>
+<td>3</td>
+</tr>
+<tr class="odd">
+<td>Longitud individual</td>
+<td><p>variable:</p>
+<p><code>NP_000302.1</code>: 253 aa</p>
+<p><code>1FKC</code> y <code>3HEQ</code>: 142 aa</p></td>
+</tr>
+<tr class="even">
+<td>Total de aminoácidos</td>
+<td>537 aa</td>
+</tr>
+</tbody>
+</table>
 </section>
-<section id="pasos-seguidos-bien-documentados-1" class="level2">
-<h2 class="anchored" data-anchor-id="pasos-seguidos-bien-documentados-1">2.4. Pasos seguidos (bien documentados)</h2>
+<section id="pasos-seguidos" class="level2">
+<h2 class="anchored" data-anchor-id="pasos-seguidos">4.3 Pasos seguidos</h2>
 <section id="paso-1.-preparación-de-las-secuencias" class="level3">
 <h3 class="anchored" data-anchor-id="paso-1.-preparación-de-las-secuencias">Paso 1. Preparación de las secuencias</h3>
 <p>Se integraron las secuencias proteicas en un único archivo FASTA.</p>
-<pre><code>cat datos/*.faa &gt; familia_PRNP.faa</code></pre>
+<pre><code># Para la parte 3: todas las secuencias
+cat datos/*.fasta &gt; all.fasta
+# Para la parte 2: todas las secuencias de Bos taurus
+cat datos/Bos* &gt; bos_taurus_all.fasta
+# Para la parte 1: todas las secuencias de humano
+cat datos/human* &gt; human_all.fasta</code></pre>
 <p>Se verificó el número de registros, sus identificadores y sus longitudes.</p>
-<pre><code>grep "^&gt;" familia_PRNP.faa</code></pre>
-<pre><code>seqkit stats -a familia_PRNP.faa</code></pre>
-<p><strong>Salida:</strong> archivo <code>familia_PRNP.faa</code>, con las cuatro secuencias proteicas.</p>
+<pre><code>grep "^&gt;" *all.fasta</code></pre>
+<pre><code>seqkit stats -a *all.fasta</code></pre>
+<p><strong>Salida:</strong> archivo de la forma *all.fasta con todas las secuencias protéicas correpondientes.</p>
 </section>
 <section id="paso-2.-alineamiento-con-clustal-omega" class="level3">
 <h3 class="anchored" data-anchor-id="paso-2.-alineamiento-con-clustal-omega">Paso 2. Alineamiento con Clustal Omega</h3>
@@ -401,8 +459,14 @@ alineamientos/PRNP_mafft.fasta</code></pre>
 -al2 alineamientos/PRNP_mafft.fasta</code></pre>
 </section>
 </section>
-<section id="resultados" class="level2">
-<h2 class="anchored" data-anchor-id="resultados">2.5. Resultados</h2>
+</section>
+<section id="resultados" class="level1">
+<h1>5. Resultados</h1>
+<section id="parte-1-alineamiento-intraespecie-de-bos-taurus" class="level3">
+<h3 class="anchored" data-anchor-id="parte-1-alineamiento-intraespecie-de-bos-taurus">Parte 1: alineamiento intraespecie de Bos taurus</h3>
+</section>
+<section id="parte-2-alineamiento-intraespecie-de-bos-taurus" class="level3">
+<h3 class="anchored" data-anchor-id="parte-2-alineamiento-intraespecie-de-bos-taurus">Parte 2: alineamiento intraespecie de Bos taurus</h3>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -473,6 +537,30 @@ alineamientos/PRNP_mafft.fasta</code></pre>
 </tbody>
 </table>
 </section>
+<section id="parte-3-alineamiento-interespecie." class="level3">
+<h3 class="anchored" data-anchor-id="parte-3-alineamiento-interespecie.">Parte 3: alineamiento interespecie.</h3>
+<p>En esta gráfica se comparan los alineamientos MAFFT-ClusterOmega. En esta parte resulta mucho más útil la comparación porque existe más divergencia entre las secuencias.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>d <span class="ot">&lt;-</span> <span class="fu">read.delim</span>(<span class="st">"resultados/acuerdo.tsv"</span>, <span class="at">na.strings =</span> <span class="st">"NA"</span>)</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(d, <span class="fu">aes</span>(columna, acuerdo)) <span class="sc">+</span></span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>() <span class="sc">+</span></span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="fl">0.5</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>, <span class="at">colour =</span> <span class="st">"grey50"</span>) <span class="sc">+</span></span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Columna del alineamiento (Clustal Omega)"</span>,</span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>       <span class="at">y =</span> <span class="st">"Concordancia con MAFFT"</span>) <span class="sc">+</span></span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="ProyectoFinalBioinfoI_files/figure-html/unnamed-chunk-1-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+<div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggsave</span>(<span class="st">"resultados/acuerdo.png"</span>, <span class="at">width =</span> <span class="dv">8</span>, <span class="at">height =</span> <span class="dv">4</span>, <span class="at">dpi =</span> <span class="dv">300</span>)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</section>
 <section id="verificación-de-los-resultados" class="level2">
 <h2 class="anchored" data-anchor-id="verificación-de-los-resultados">2.6. Verificación de los resultados</h2>
 <p>Para comprobar la consistencia de los resultados, se verificó manualmente el número total de residuos:</p>
@@ -488,7 +576,7 @@ alineamientos/PRNP_mafft.fasta</code></pre>
 <img src="figuras/PRNP_bovinos_clustalo.svg" class="img-fluid figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-clustalo-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;2: Alineamiento intraespecífico de PRNP de Bos taurus
+Figura&nbsp;2: Alineamiento intraespecífico de PRNP de Bos taurus
 </figcaption>
 </figure>
 </div>
@@ -500,8 +588,15 @@ Figure&nbsp;2: Alineamiento intraespecífico de PRNP de Bos taurus
 <p>La visualización del alineamiento en Jalview permite corroborar la conservación completa de las secuencias analizadas. No se observaron sustituciones, inserciones ni deleciones de aminoácidos, lo que coincide con las estadísticas obtenidas mediante Easel y SeqKit.</p>
 </blockquote>
 </section>
-<section id="discusión" class="level2">
-<h2 class="anchored" data-anchor-id="discusión">2.7. Discusión</h2>
+</section>
+<section id="discusión" class="level1">
+<h1>6. Discusión</h1>
+<p>Discusión y referencias</p>
+<p>Interpreten: qué significa el resultado para su pregunta, en términos biológicos o del algoritmo.</p>
+<p>Limiten las conclusiones a lo que muestran sus datos. La interpretación es descriptiva: no se pide estadística inferencial.</p>
+<p>Discutan las limitaciones del análisis y qué harían después.</p>
+<p>Si sus datos o su método vienen de un artículo, comparen su resultado con el de ese artículo.</p>
+<hr>
 <p>Los alineamientos muestran una conservación completa de la secuencia proteica en los registros analizados de <em>Bos taurus</em>.</p>
 <p>Estos resultados son compatibles con investigaciones previas que reportan una elevada conservación evolutiva de PRNP en bovinos, como los estudios de Seabury et al.</p>
 <p>Sin embargo, nuestro análisis presenta algunas limitaciones:</p>
@@ -512,53 +607,29 @@ Figure&nbsp;2: Alineamiento intraespecífico de PRNP de Bos taurus
 <li><p>El acuerdo entre ambos algoritmos no permite determinar cuál es más preciso en alineamientos complejos.</p></li>
 <li><p>No se puede generalizar la ausencia de variación a toda la especie.</p></li>
 </ul>
-</section>
-<section id="el-resultado-principal-contesta-la-pregunta-del-criterio-1-1" class="level2">
-<h2 class="anchored" data-anchor-id="el-resultado-principal-contesta-la-pregunta-del-criterio-1-1">2.8. ¿El resultado principal contesta la pregunta del criterio 1?</h2>
+<section id="el-resultado-principal-contesta-la-pregunta-del-criterio-1" class="level2">
+<h2 class="anchored" data-anchor-id="el-resultado-principal-contesta-la-pregunta-del-criterio-1">6.1 ¿El resultado principal contesta la pregunta del criterio 1?</h2>
 <p>Sí, parcialmente. Los alineamientos permitieron determinar que no se detectaron diferencias de aminoácidos entre los cuatro registros de PRNP de <em>Bos taurus</em> analizados.</p>
-<p>Sin embargo, para responder completamente la pregunta de investigación, es necesario integrar este resultado con los análisis intraespecíficos de <em>Homo sapiens</em> y los interespecíficos entre humanos y bovinos.<br>
-</p>
+<p>Sin embargo, para responder completamente la pregunta de investigación, es necesario integrar este resultado con los análisis intraespecíficos de <em>Homo sapiens</em> y los interespecíficos entre humanos y bovinos.</p>
+<section id="parte-1-alineamiento-intraespecie-de-bos-taurus-1" class="level3">
+<h3 class="anchored" data-anchor-id="parte-1-alineamiento-intraespecie-de-bos-taurus-1">Parte 1: alineamiento intraespecie de Bos taurus</h3>
 </section>
-<section id="parte-3-del-análisis-alineamiento-de-proteínas-de-humanos-contra-vacas." class="level2">
-<h2 class="anchored" data-anchor-id="parte-3-del-análisis-alineamiento-de-proteínas-de-humanos-contra-vacas.">Parte 3 del análisis: alineamiento de proteínas de humanos contra vacas.</h2>
-<section id="por-qué-elegimos-esta-herramienta-y-parámetros-2" class="level3">
-<h3 class="anchored" data-anchor-id="por-qué-elegimos-esta-herramienta-y-parámetros-2">¿Por qué elegimos esta herramienta y parámetros?</h3>
-<p>Se eligió un alineamiento múltiple porque la pregunta se centra en determinar la identidad entre varias secuencias.</p>
+<section id="parte-2-alineamiento-intraespecie-de-bos-taurus-1" class="level3">
+<h3 class="anchored" data-anchor-id="parte-2-alineamiento-intraespecie-de-bos-taurus-1">Parte 2: alineamiento intraespecie de Bos taurus</h3>
 </section>
-<section id="pasos-ejecutados-bien-documentados" class="level3">
-<h3 class="anchored" data-anchor-id="pasos-ejecutados-bien-documentados">Pasos ejecutados (bien documentados):</h3>
-<ol type="1">
-<li><p>Reunir todas las secuencias disponibles para el alineamiento interespecifico.</p></li>
-<li><p>Ejecutar el alineamiento con ClustalOmega.</p></li>
-<li><p>Ejecutar el alineamiento con MAFFT.</p></li>
-<li><p>Observar la composición de ambos alineamientos con esl-alistat.</p></li>
-<li><p>Comparar los alineamientos con t-coffe.</p></li>
-<li><p>Visualizar los alineamientos en Jalview.</p></li>
-</ol>
-</section>
-<section id="el-resultado-principal-contesta-la-pregunta-del-criterio-1-2" class="level3">
-<h3 class="anchored" data-anchor-id="el-resultado-principal-contesta-la-pregunta-del-criterio-1-2">¿El resultado principal contesta la pregunta del criterio 1?</h3>
-<p>Considero que es una respuesta, aunque tenemos una limitación estadísticamente porque obtuvimos únicamente 7 secuencias en total. Con ambos alineamientos observamos que</p>
+<section id="parte-3-del-análisis-alineamiento-de-proteínas-de-humanos-contra-vacas." class="level3">
+<h3 class="anchored" data-anchor-id="parte-3-del-análisis-alineamiento-de-proteínas-de-humanos-contra-vacas.">Parte 3 del análisis: alineamiento de proteínas de humanos contra vacas.</h3>
 </section>
 </section>
-</section>
-<section id="discusión-1" class="level1">
-<h1>5. Discusión</h1>
-<p>Discusión y referencias</p>
-<p>Interpreten: qué significa el resultado para su pregunta, en términos biológicos o del algoritmo.</p>
-<p>Limiten las conclusiones a lo que muestran sus datos. La interpretación es descriptiva: no se pide estadística inferencial.</p>
-<p>Discutan las limitaciones del análisis y qué harían después.</p>
-<p>Si sus datos o su método vienen de un artículo, comparen su resultado con el de ese artículo.</p>
 </section>
 <section id="referencias" class="level1">
-<h1>6. Referencias:</h1>
-<p>Citen la fuente de los datos, el artículo original de los programas o algoritmos centrales que usaron y al menos 2 referencias adicionales de contexto (mínimo 4 en total).</p>
-<p>Todas las referencias van al final, con formato mínimo Autor, Año, Revista, DOI, y citadas en el texto donde las mencionan.</p>
+<h1>7. Referencias:</h1>
 <ul>
 <li><p>Sievers, F., Wilm, A., Dineen, D., Gibson, T. J., Karplus, K., Li, W., Lopez, R., McWilliam, H., Remmert, M., Söding, J., Thompson, J. D., &amp; Higgins, D. G. (2011). Fast, scalable generation of high-quality protein multiple sequence alignments using Clustal Omega. <em>Molecular Systems Biology</em>, 7, 539. <a href="https://doi.org/10.1038/msb.2011.75" class="uri">https://doi.org/10.1038/msb.2011.75</a></p></li>
 <li><p>Katoh, K., &amp; Standley, D. M. (2013). MAFFT multiple sequence alignment software version 7: improvements in performance and usability. <em>Molecular Biology and Evolution</em>, 30(4), 772–780. <a href="https://doi.org/10.1093/molbev/mst010" class="uri">https://doi.org/10.1093/molbev/mst010</a></p></li>
 <li><p>Colby, D. W., &amp; Prusiner, S. B. (2011). Prions. <em>Cold Spring Harbor Perspectives in Biology</em>, 3(1), a006833. <a href="https://doi.org/10.1101/cshperspect.a006833" class="uri">https://doi.org/10.1101/cshperspect.a006833</a></p></li>
-<li></li>
+<li><p>Badiola, J. J., &amp; Garcia, A. O. (2022, December). <em>Encefalopatía espongiforme bovina</em>. Manual de Veterinaria de MSD. https://www.msdvetmanual.com/es/sistema-nervioso/encefalopat%C3%ADa-espongiforme-bovina/encefalopat%C3%ADa-espongiforme-bovina</p></li>
+<li><p>Wulf, M.-A., Senatore, A., &amp; Aguzzi, A. (2017). The biological function of the cellular prion protein: An update. <em>BMC Biology</em>, <em>15</em>(1). https://doi.org/10.1186/s12915-017-0375-5</p></li>
 </ul>
 </section>
 
@@ -589,12 +660,12 @@ Figure&nbsp;2: Alineamiento intraespecífico de PRNP de Bos taurus
       // flash "checked"
       button.classList.add('code-copy-button-checked');
       var currentTitle = button.getAttribute("title");
-      button.setAttribute("title", "Copied!");
+      button.setAttribute("title", "Copiado");
       let tooltip;
       if (window.bootstrap) {
         button.setAttribute("data-bs-toggle", "tooltip");
         button.setAttribute("data-bs-placement", "left");
-        button.setAttribute("data-bs-title", "Copied!");
+        button.setAttribute("data-bs-title", "Copiado");
         tooltip = new bootstrap.Tooltip(button, 
           { trigger: "manual", 
             customClass: "code-copy-button-tooltip",
@@ -615,14 +686,13 @@ Figure&nbsp;2: Alineamiento intraespecífico de PRNP de Bos taurus
       e.clearSelection();
     }
     const getTextToCopy = function(trigger) {
-      const outerScaffold = trigger.parentElement.cloneNode(true);
-      const codeEl = outerScaffold.querySelector('code');
-      for (const childEl of codeEl.children) {
-        if (isCodeAnnotation(childEl)) {
-          childEl.remove();
+        const codeEl = trigger.previousElementSibling.cloneNode(true);
+        for (const childEl of codeEl.children) {
+          if (isCodeAnnotation(childEl)) {
+            childEl.remove();
+          }
         }
-      }
-      return codeEl.innerText;
+        return codeEl.innerText;
     }
     const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
       text: getTextToCopy
