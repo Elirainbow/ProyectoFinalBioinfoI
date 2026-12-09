@@ -23,17 +23,15 @@ editor: visual
 
 # Abstract:
 
+# Resumen
+
 La proteína priónica PrP, codificada por el gen PRNP, presenta una elevada conservación entre mamíferos. El objetivo de este trabajo fue comparar intra e interespecíficamente las secuencias proteicas de *Bos taurus* y *Homo sapiens*. Se analizaron siete registros obtenidos de NCBI RefSeq, UniProt y Protein Data Bank: cuatro bovinos y tres humanos.
 
 Se realizaron alineamientos múltiples mediante MAFFT y Clustal Omega, se calcularon estadísticas descriptivas con Easel y SeqKit, y se evaluó la concordancia entre algoritmos mediante T-Coffee y Python. Los resultados se analizaron y visualizaron mediante Jalview y R.
 
-La identidad promedio por pares fue del 100 % entre registros bovinos, del 99.06 % entre humanos y del 91.60 % entre ambas especies. Los alineamientos intraespecíficos presentaron una concordancia del 100 %, mientras que el conjunto completo mostró una concordancia del 99.5 %. Únicamente una de las 264 columnas presentó una concordancia inferior a 0.5 en el alineamiento interespecífico.
+La identidad promedio por pares fue del 100 % entre registros bovinos, del 99.06 % entre humanos y del 91.60 % entre ambas especies. Los alineamientos intraespecíficos presentaron una concordancia del 100 %, mientras que el conjunto completo mostró una concordancia del 99.5 %. Únicamente una de las 264 columnas presentó una concordancia inferior a 0.5.
 
 Los resultados son compatibles con una mayor conservación de PrP dentro de cada especie. Sin embargo, la reducida cantidad de registros, su posible redundancia y las diferencias de longitud limitan la generalización de los resultados.
-
-## Link al repositorio
-
-<https://github.com/Elirainbow/ProyectoFinalBioinfoI.git>
 
 # 1. Introducción
 
@@ -61,11 +59,11 @@ Se espera encontrar una elevada conservación de la secuencia de aminoácidos de
 
 ## 1.4. Objetivos
 
-### Objetivo general
+## Objetivo general
 
 Comparar las secuencias proteicas de PrP de humanos y bovinos mediante alineamientos múltiples, con el propósito de identificar regiones conservadas y variables.
 
-### Objetivos específicos
+## Objetivos específicos
 
 -   Obtener y caracterizar secuencias proteicas de PRNP procedentes de bases de datos públicas.
 
@@ -79,7 +77,7 @@ Comparar las secuencias proteicas de PrP de humanos y bovinos mediante alineamie
 
 ## 1.5. Relación con el curso
 
-**¿Cómo se relaciona el proyecto con lo que vimos durante el curso?**
+## ¿Cómo se relaciona el proyecto con lo que vimos durante el curso?
 
 Git: Para llevar el control de las versiones y desarrollo colaborativo del proyecto.
 
@@ -160,6 +158,10 @@ Bovinos vs bovinos: 4 secuencias de bovinos con enfermedad asociada a priones.
 
 Bovinos vs humanos: 7 secuencias en total: las utilizadas en los dos análisis anteriores.
 
+## e) Link al repositorio
+
+<https://github.com/Elirainbow/ProyectoFinalBioinfoI.git>
+
 ## Justificación de los métodos
 
 Se eligió el alineamiento múltiple de secuencias debido a que permite establecer correspondencias entre las posiciones de aminoácidos de varias proteínas, facilitando la identificación de regiones conservadas y variables.
@@ -174,7 +176,9 @@ Se utilizaron Easel y SeqKit para obtener estadísticas descriptivas, T-Coffee y
 
 La concordancia entre los dos algoritmos se utilizó como indicador de consistencia, pero no como una medida directa de la exactitud biológica del alineamiento.
 
-## Diagrama de flujo de la metodología
+# 
+
+## 3.1. Diagrama de flujo
 
 ```{mermaid}
 %%| label: fig-pipeline
@@ -227,7 +231,7 @@ flowchart TD
     class D,E,F,G,H,I,G1,G2,H1,H2,I1,I2,J,K,L,M,N,O verde
 ```
 
-## 3.1 Preparación de las secuencias
+## [3.2. Preparación de secuencias]{.underline}
 
 Se integraron las secuencias proteicas en un único archivo FASTA.
 
@@ -247,7 +251,7 @@ seqkit stats -a *all.fasta
 
 **Salida:** archivo de la forma \*all.fasta con todas las secuencias protéicas correpondientes.
 
-## 3.2 Alineamiento múltiple
+## 3.3. Alineamiento múltiple
 
 ### Alineamiento con Clustal Omega
 
@@ -278,7 +282,7 @@ familia_PRNP.faa \
 | `--threads=1` | Clustal Omega | Limitar el consumo de recursos computacionales. |
 | `--thread 1` | MAFFT | Utilizar un solo hilo de procesamiento. |
 
-## 3.3. Estadísticas descriptivas
+## 3.4. Estadísticas descriptivas
 
 Se utilizó `esl-alistat` para obtener las características de cada alineamiento.
 
@@ -299,7 +303,7 @@ alineamientos/PRNP_clustalo.fasta \
 alineamientos/PRNP_mafft.fasta
 ```
 
-## 3.4. Comparación de algoritmos
+## 3.5. Comparación de algoritmos
 
 Se utilizó T-Coffee para determinar el grado de acuerdo entre los alineamientos generados por ambos programas.
 
@@ -309,7 +313,7 @@ bash scripts/04_comparacion.sh
 
 También utilizamos las herramientas SeqKit y Easel para obtener estadísticas descriptivas y T-Coffee para cuantificar el acuerdo entre ambos alineamientos.
 
-## 3.5. Análisis y visualización en R
+## 3.6. Análisis y visualización en R
 
 ```{r}
 #| label: preparar-analisis
@@ -326,9 +330,9 @@ estadisticas <- read.delim(
 knitr::kable(estadisticas)
 ```
 
-# 4. Resultados
+# [4. Resultados]{.underline}
 
-## 4.1 Alineamiento intraespecífico humano
+## [4.1. Alineamiento intraespecífico humano]{.underline}
 
 ## 4.2. Alineamiento intraespecífico bovino
 
@@ -413,7 +417,7 @@ Estos resultados muestran que, en los registros analizados, la variación entre 
 
 Los porcentajes fueron calculados considerando únicamente las posiciones con residuos en ambas secuencias. Por lo tanto, deben interpretarse tomando en cuenta las diferencias de longitud y cobertura de los registros humanos.
 
-## 4.5 Verificación de los resultados
+## [4.5. Verificación de resultados]{.underline}
 
 Para comprobar la consistencia de los resultados, se verificó manualmente el número total de residuos:
 
@@ -524,285 +528,3 @@ A continuación, se presenta la información de la sesión de R utilizada para g
 ```{r}
 sessionInfo()
 ```
-
-\###############################################
-
-# 4. Documentación del proceso
-
-Este proyecto se dividió en tres partes para su ejecución: comparación intraespecie en *Homo sapiens*, comparación intraespecie en *Bos taurus*, y comparación interespecie entre *Homo sapiens* y *Bos taurus*. El objetivo general fue evaluar la identidad entre las secuencias de aminoácidos de la proteína PrP, codificada por el gen PRNP en *Bos taurus* y *Homo sapiens*. A continuación se desglozan detallamente los pasos técnicos que seguimos para cumplir el objetivo general.
-
-## 4.1. ¿Por qué elegimos esta herramienta y parámetros?
-
-Elegimos Clustal Omega y MAFFT porque ambos permiten realizar alineamientos múltiples mediante estrategias computacionales diferentes. El uso de los dos programas nos permite comparar la consistencia de los resultados.
-
-Clustal Omega emplea un alineamiento progresivo basado en perfiles y modelos ocultos de Márkov (HMM), mientras que en MAFFT utilizamos la estrategia L-INS-i, que incorpora información de alineamientos locales por pares y refinamiento iterativo.
-
-Se realizó un alineamiento múltiple de las secuencias completas, debido a que buscábamos evaluar la conservación a lo largo de toda la proteína.
-
-Los parámetros utilizados fueron:
-
-| Parámetro | Justificación |
-|----|----|
-| `--outfmt=clu` | Obtener el resultado en formato CLUSTAL. |
-| `--maxiterate 1000` | Permitir hasta 1000 iteraciones de refinamiento. |
-| `--threads=1` / `--thread 1` | Limitar el consumo de recursos del servidor compartido. |
-
-También utilizamos las herramientas SeqKit y Easel para obtener estadísticas descriptivas y T-Coffee para cuantificar el acuerdo entre ambos alineamientos.
-
-## Justificación de los métodos
-
-Se eligió el alineamiento múltiple de secuencias debido a que permite establecer correspondencias entre las posiciones de aminoácidos de varias proteínas, facilitando la identificación de regiones conservadas y variables.
-
-Se utilizaron dos programas de alineamiento, Clustal Omega y MAFFT, debido a que emplean estrategias computacionales diferentes. Comparar sus resultados permitió evaluar la consistencia de las correspondencias obtenidas entre las secuencias.
-
-Clustal Omega utiliza una estrategia de alineamiento progresivo basada en perfiles y modelos ocultos de Márkov. MAFFT, mediante la estrategia L-INS-i, incorpora información de alineamientos locales por pares y refinamiento iterativo.
-
-La estrategia L-INS-i se seleccionó debido al número reducido de secuencias y a la presencia de registros de diferentes longitudes, así como de regiones repetitivas que pueden dificultar el alineamiento.
-
-Se utilizaron Easel y SeqKit para obtener estadísticas descriptivas, T-Coffee y un script de Python para comparar los alineamientos, Jalview para visualizar los residuos conservados y R para integrar y representar gráficamente los resultados.
-
-La concordancia entre los dos algoritmos se utilizó como indicador de consistencia, pero no como una medida directa de la exactitud biológica del alineamiento.
-
-## 4.2 Origen y características de los datos
-
-Se analizaron cuatro registros proteicos correspondientes al gen PRNP de *Bos taurus*, obtenidos de la base de datos pública PDB (Protein Data Bank) y UniProt.
-
-| Característica       | Descripción              |
-|----------------------|--------------------------|
-| Organismo            | *Bos taurus*             |
-| Gen                  | PRNP                     |
-| Proteína             | PrP                      |
-| Tipo de dato         | Secuencia de aminoácidos |
-| Formato              | FASTA                    |
-| Número de registros  | 4                        |
-| Longitud individual  | 264 aa                   |
-| Total de aminoácidos | 1056                     |
-
-Se analizaron tres registros proteicos correspondientes al gen PRNP de *Homo sapiens*, obtenidos de las bases de datos públicas NCBI (National Center for Biotechnology Information) y PDB (Protein Data Bank).
-
-+----------------------+--------------------------+
-| Característica       | Descripción              |
-+======================+==========================+
-| Organismo            | *Homo sapiens*           |
-+----------------------+--------------------------+
-| Gen                  | PRNP                     |
-+----------------------+--------------------------+
-| Proteína             | PrP                      |
-+----------------------+--------------------------+
-| Tipo de dato         | Secuencia de aminoácidos |
-+----------------------+--------------------------+
-| Formato              | FASTA                    |
-+----------------------+--------------------------+
-| Número de registros  | 3                        |
-+----------------------+--------------------------+
-| Longitud individual  | variable:                |
-|                      |                          |
-|                      | `NP_000302.1`: 253 aa    |
-|                      |                          |
-|                      | `1FKC` y `3HEQ`: 142 aa  |
-+----------------------+--------------------------+
-| Total de aminoácidos | 537 aa                   |
-+----------------------+--------------------------+
-
-## 4.3 Pasos seguidos
-
-### Paso 1. Preparación de las secuencias
-
-Se integraron las secuencias proteicas en un único archivo FASTA.
-
-```         
-# Para la parte 3: todas las secuencias
-cat datos/*.fasta > all.fasta
-# Para la parte 2: todas las secuencias de Bos taurus
-cat datos/Bos* > bos_taurus_all.fasta
-# Para la parte 1: todas las secuencias de humano
-cat datos/human* > human_all.fasta
-```
-
-Se verificó el número de registros, sus identificadores y sus longitudes.
-
-```         
-grep "^>" *all.fasta
-```
-
-```         
-seqkit stats -a *all.fasta
-```
-
-**Salida:** archivo de la forma \*all.fasta con todas las secuencias protéicas correpondientes.
-
-### Paso 2. Alineamiento con Clustal Omega
-
-```         
-time clustalo \
--i familia_PRNP.faa \
--o alineamientos/PRNP_clustalo.aln \
---outfmt=clu \
---threads=1
-```
-
-**Salida:** `alineamientos/PRNP_clustalo.aln`.
-
-### Paso 3. Alineamiento con MAFFT
-
-```         
-time mafft \
---localpair \
---maxiterate 1000 \
---thread 1 \
-familia_PRNP.faa \
-> alineamientos/PRNP_mafft.fasta
-```
-
-**Salida:** `alineamientos/PRNP_mafft.fasta`.
-
-### Paso 4. Obtención de estadísticas
-
-Se utilizó `esl-alistat` para obtener las características de cada alineamiento.
-
-```         
-esl-alistat alineamientos/PRNP_clustalo.aln
-```
-
-```         
-esl-alistat alineamientos/PRNP_mafft.fasta
-```
-
-Posteriormente, se convirtió el alineamiento de Clustal Omega a formato FASTA para facilitar su comparación.
-
-```         
-esl-reformat afa alineamientos/PRNP_clustalo.aln \
-> alineamientos/PRNP_clustalo.fasta
-```
-
-```         
-seqkit stats -a \
-alineamientos/PRNP_clustalo.fasta \
-alineamientos/PRNP_mafft.fasta
-```
-
-### Paso 5. Comparación de los alineamientos
-
-Se utilizó T-Coffee para determinar el grado de acuerdo entre los alineamientos generados por ambos programas.
-
-```         
-t_coffee -other_pg aln_compare \
--al1 alineamientos/PRNP_clustalo.aln \
--al2 alineamientos/PRNP_mafft.fasta
-```
-
-# 5. Resultados
-
-### Parte 1: alineamiento intraespecie de Bos taurus
-
-### Parte 2: alineamiento intraespecie de Bos taurus
-
-| Característica            |     | Clustal Omega |     | MAFFT |
-|---------------------------|-----|---------------|-----|-------|
-| Número de secuencias      |     | 4             |     | 4     |
-| Longitud del alineamiento |     | 264           |     | 264   |
-| Total de residuos         |     | 1056          |     | 1056  |
-| Longitud mínima           |     | 264           |     | 264   |
-| Longitud máxima           |     | 264           |     | 264   |
-| Longitud promedio         |     | 264           |     | 264   |
-| Gaps                      |     | 0             |     | 0     |
-| Identidad promedio        |     | 100 %         |     | 100 % |
-
-### Parte 3: alineamiento interespecie.
-
-En esta gráfica se comparan los alineamientos MAFFT-ClusterOmega. En esta parte resulta mucho más útil la comparación porque existe más divergencia entre las secuencias.
-
-```{R}
-library(ggplot2)
-
-d <- read.delim("resultados/acuerdo.tsv", na.strings = "NA")
-
-ggplot(d, aes(columna, acuerdo)) +
-  geom_line() +
-  geom_hline(yintercept = 0.5, linetype = "dashed", colour = "grey50") +
-  labs(x = "Columna del alineamiento (Clustal Omega)",
-       y = "Concordancia con MAFFT") +
-  theme_minimal()
-
-ggsave("resultados/acuerdo.png", width = 8, height = 4, dpi = 300)
-```
-
-## 5.1. Verificación de los resultados
-
-Para comprobar la consistencia de los resultados, se verificó manualmente el número total de residuos:
-
-4 x 264=1056
-
-Este valor coincide con las estadísticas generadas por Easel y SeqKit.
-
-También se verificó que la longitud de los alineamientos fuera igual a la longitud original de las proteínas, lo que concuerda con la ausencia de gaps.
-
-Como comprobación adicional, puedes confirmar el número de secuencias proteicas únicas mediante:
-
-```         
-seqkit rmdup -s familia_PRNP.faa | grep -c "^>"
-```
-
-El resultado esperado es `1`. Una vez confirmado, podrás afirmar que los cuatro registros representan una misma secuencia de aminoácidos.
-
-![Alineamiento intraespecífico de PRNP de Bos taurus](figuras/PRNP_bovinos_clustalo.svg)
-
-> Figura 2. Visualización en Jalview del alineamiento múltiple de cuatro secuencias proteicas de PRNP de *Bos taurus*, obtenido mediante Clustal Omega. El alineamiento presenta 264 posiciones, una identidad del 100 % y ausencia de gaps.
-
-**Interpretación:**
-
-> La visualización del alineamiento en Jalview permite corroborar la conservación completa de las secuencias analizadas. No se observaron sustituciones, inserciones ni deleciones de aminoácidos, lo que coincide con las estadísticas obtenidas mediante Easel y SeqKit.
-
-# 6. Discusión
-
-Discusión y referencias
-
-Interpreten: qué significa el resultado para su pregunta, en términos biológicos o del algoritmo.
-
-Limiten las conclusiones a lo que muestran sus datos. La interpretación es descriptiva: no se pide estadística inferencial.
-
-Discutan las limitaciones del análisis y qué harían después.
-
-Si sus datos o su método vienen de un artículo, comparen su resultado con el de ese artículo.
-
-------------------------------------------------------------------------
-
-Los alineamientos muestran una conservación completa de la secuencia proteica en los registros analizados de *Bos taurus*.
-
-Estos resultados son compatibles con investigaciones previas que reportan una elevada conservación evolutiva de PRNP en bovinos, como los estudios de Seabury et al.
-
-Sin embargo, nuestro análisis presenta algunas limitaciones:
-
--   El número de registros analizados es reducido.
-
--   Algunos registros de distintas bases de datos pueden representar la misma proteína.
-
--   Se desconoce el estado clínico de los individuos originales.
-
--   El acuerdo entre ambos algoritmos no permite determinar cuál es más preciso en alineamientos complejos.
-
--   No se puede generalizar la ausencia de variación a toda la especie.
-
-## 6.1 ¿El resultado principal contesta la pregunta del criterio 1?
-
-Sí, parcialmente. Los alineamientos permitieron determinar que no se detectaron diferencias de aminoácidos entre los cuatro registros de PRNP de *Bos taurus* analizados.
-
-Sin embargo, para responder completamente la pregunta de investigación, es necesario integrar este resultado con los análisis intraespecíficos de *Homo sapiens* y los interespecíficos entre humanos y bovinos.
-
-### Parte 1: alineamiento intraespecie de Bos taurus
-
-### Parte 2: alineamiento intraespecie de Bos taurus
-
-### Parte 3 del análisis: alineamiento de proteínas de humanos contra vacas.
-
-# 7. Referencias:
-
--   Sievers, F., Wilm, A., Dineen, D., Gibson, T. J., Karplus, K., Li, W., Lopez, R., McWilliam, H., Remmert, M., Söding, J., Thompson, J. D., & Higgins, D. G. (2011). Fast, scalable generation of high-quality protein multiple sequence alignments using Clustal Omega. *Molecular Systems Biology*, 7, 539. <https://doi.org/10.1038/msb.2011.75>
-
--   Katoh, K., & Standley, D. M. (2013). MAFFT multiple sequence alignment software version 7: improvements in performance and usability. *Molecular Biology and Evolution*, 30(4), 772–780. <https://doi.org/10.1093/molbev/mst010>
-
--   Colby, D. W., & Prusiner, S. B. (2011). Prions. *Cold Spring Harbor Perspectives in Biology*, 3(1), a006833. <https://doi.org/10.1101/cshperspect.a006833>
-
--   Badiola, J. J., & Garcia, A. O. (2022, December). *Encefalopatía espongiforme bovina*. Manual de Veterinaria de MSD. https://www.msdvetmanual.com/es/sistema-nervioso/encefalopat%C3%ADa-espongiforme-bovina/encefalopat%C3%ADa-espongiforme-bovina
-
--   Wulf, M.-A., Senatore, A., & Aguzzi, A. (2017). The biological function of the cellular prion protein: An update. *BMC Biology*, *15*(1). https://doi.org/10.1186/s12915-017-0375-5 \##
