@@ -69,7 +69,27 @@ ggsave(
   dpi = 300
 )
 
+# Importación de la tabla de concordancia
 
+acuerdo <- read.delim(
+  "resultados/acuerdo.tsv",
+  na.strings = c("NA", "")
+)
+
+# Validación de los datos
+
+stopifnot(
+  nrow(acuerdo) == 264,
+  !anyDuplicated(acuerdo$columna),
+  all(acuerdo$acuerdo >= 0 &
+        acuerdo$acuerdo <= 1,
+      na.rm = TRUE)
+)
+
+# Selección de columnas con baja concordancia
+
+desacuerdo <- acuerdo |>
+  filter(acuerdo < 0.5)
 p_acuerdo <- ggplot(
   acuerdo,
   aes(x = columna, y = acuerdo)
