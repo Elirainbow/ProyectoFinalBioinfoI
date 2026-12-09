@@ -1,0 +1,4 @@
+comparacion	secuencias	columnas	residuos	identidad	concordancia
+Humanos-humanos	3	253	537	99.1	100
+Bovinos-bovinos	4	264	1056	100	100
+Conjunto completo	7	264	1593	95.1	99.5
