@@ -62,7 +62,9 @@ Comparar las secuencias proteicas de PrP de humanos y bovinos mediante alineamie
 
 ### Objetivos específicos
 
-# Obtener y caracterizar secuencias proteicas de PrP procedentes de bases de datos públicas.
+-   Obtener y caracterizar secuencias proteicas de PrP procedentes de bases de datos públicas.
+
+<!-- -->
 
 -   Evaluar la identidad de las secuencias dentro de cada especie.
 
@@ -88,7 +90,7 @@ Bases de datos biológicas: Para obtener las secuencias y datos que usamos en el
 
 ## 2.1. Procedencia de las secuencias
 
-Se analizaron siete secuencias protéicas correspondientes a la proteína PrP: cuatro de *Bos taurus* y tres de *Homo sapiens*. Las secuencias fueron obtenidas de NCBI RefSeq, UniProt y Protein Data Bank (PDB).
+Se analizaron siete secuencias proteicas correspondientes a la proteína PrP: cuatro de *Bos taurus* y tres de *Homo sapiens*. Las secuencias fueron obtenidas de NCBI RefSeq, UniProt y Protein Data Bank (PDB).
 
 ## 2.2. Características de los registros
 
@@ -113,29 +115,29 @@ Se analizaron cuatro registros proteicos correspondientes al gen PRNP de *Bos ta
 
 Se analizaron tres registros proteicos correspondientes al gen PRNP de *Homo sapiens*, obtenidos de las bases de datos públicas NCBI (National Center for Biotechnology Information) y PDB (Protein Data Bank). En la siguiente tabla se desglosan sus características:
 
-+--------------------------+-----------------------------------+
-| Característica           | Descripción                       |
-+==========================+===================================+
-| Organismo                | *Homo sapiens*                    |
-+--------------------------+-----------------------------------+
-| Gen                      | PRNP                              |
-+--------------------------+-----------------------------------+
-| Proteína                 | PrP                               |
-+--------------------------+-----------------------------------+
-| Tipo de dato             | Secuencia de aminoácidos          |
-+--------------------------+-----------------------------------+
-| Formato                  | FASTA                             |
-+--------------------------+-----------------------------------+
-| Número de registros      | 3                                 |
-+--------------------------+-----------------------------------+
-| Longitud individual      | variable:                         |
-|                          |                                   |
-|                          | `NP_000302.1`: 253 aa             |
-|                          |                                   |
-|                          | `1FKC` y `3HEQ`: 142 aa           |
-+--------------------------+-----------------------------------+
-| Total de aminoácidos     | 537 aa                            |
-+--------------------------+-----------------------------------+
++----------------------+--------------------------+
+| Característica       | Descripción              |
++======================+==========================+
+| Organismo            | *Homo sapiens*           |
++----------------------+--------------------------+
+| Gen                  | PRNP                     |
++----------------------+--------------------------+
+| Proteína             | PrP                      |
++----------------------+--------------------------+
+| Tipo de dato         | Secuencia de aminoácidos |
++----------------------+--------------------------+
+| Formato              | FASTA                    |
++----------------------+--------------------------+
+| Número de registros  | 3                        |
++----------------------+--------------------------+
+| Longitud individual  | variable:                |
+|                      |                          |
+|                      | `NP_000302.1`: 253 aa    |
+|                      |                          |
+|                      | `1FKC` y `3HEQ`: 142 aa  |
++----------------------+--------------------------+
+| Total de aminoácidos | 537 aa                   |
++----------------------+--------------------------+
 
 ## 2.3. Nota sobre la selección de las secuencias
 
@@ -147,7 +149,13 @@ Debe considerarse que las secuencias procedentes de diferentes bases de datos no
 
 Para responder la pregunta biológica, este proyecto se dividió en tres partes para su ejecución: comparación intraespecie en *Homo sapiens*, comparación intraespecie en *Bos taurus*, y comparación interespecie entre *Homo sapiens* y *Bos taurus*.
 
-Lo que haremos será comparar múltiples secuencias de humanos y bovinos de la siguiente forma: - Humanos-humanos: tres registros proteicos de PrP de Homo sapiens, incluyendo una secuencia de referencia y dos registros estructurales. - Bovinos-bovinos: cuatro registros proteicos de PrP de Bos taurus, obtenidos de UniProt y NCBI RefSeq. - Humanos-bovinos: conjunto formado por los siete registros anteriores. Las secuencias analizadas no necesariamente representan individuos independientes y su estado clínico no puede determinarse exclusivamente a partir de los registros proteicos.
+Lo que haremos será comparar múltiples secuencias de humanos y bovinos de la siguiente forma:
+
+-   Humanos-humanos: tres registros proteicos de PrP de Homo sapiens, incluyendo una secuencia de referencia y dos registros estructurales.
+
+-   Bovinos-bovinos: cuatro registros proteicos de PrP de Bos taurus, obtenidos de UniProt y NCBI RefSeq.
+
+-   Humanos-bovinos: conjunto formado por los siete registros anteriores. Las secuencias analizadas no necesariamente representan individuos independientes y su estado clínico no puede determinarse exclusivamente a partir de los registros proteicos.
 
 ## Justificación de los métodos
 
@@ -234,7 +242,7 @@ grep "^>" *all.fasta
 seqkit stats -a *all.fasta
 ```
 
-**Salida:** archivo de la forma \*all.fasta con todas las secuencias protéicas correpondientes.
+**Salida:** archivo de la forma \*all.fasta con todas las secuencias proteicas correpondientes.
 
 ## 3.2 Alineamiento múltiple
 
@@ -271,19 +279,13 @@ familia_PRNP.faa \
 
 ***Los parámetros usados y su justificación se encuentran en la siguiente tabla:***
 
-+---------------------+---------------+------------------------------------------------------------+
-| Parámetro           | Programa      | Justificación                                              |
-+=====================+===============+============================================================+
-| `--outfmt=clu`      | Clustal Omega | Obtener el alineamiento en formato CLUSTAL.                |
-+---------------------+---------------+------------------------------------------------------------+
-| `--localpair`       | MAFFT         | Incorporar información de alineamientos locales por pares. |
-+---------------------+---------------+------------------------------------------------------------+
-| `--maxiterate 1000` | MAFFT         | Permitir hasta 1000 iteraciones de refinamiento.           |
-+---------------------+---------------+------------------------------------------------------------+
-| `--threads=1`       | Clustal Omega | Limitar el consumo de recursos computacionales.            |
-+---------------------+---------------+------------------------------------------------------------+
-| `--thread 1`        | MAFFT         | Utilizar un solo hilo de procesamiento.                    |
-+---------------------+---------------+------------------------------------------------------------+
+| Parámetro | Programa | Justificación |
+|----|----|----|
+| `--outfmt=clu` | Clustal Omega | Obtener el alineamiento en formato CLUSTAL. |
+| `--localpair` | MAFFT | Incorporar información de alineamientos locales por pares. |
+| `--maxiterate 1000` | MAFFT | Permitir hasta 1000 iteraciones de refinamiento. |
+| `--threads=1` | Clustal Omega | Limitar el consumo de recursos computacionales. |
+| `--thread 1` | MAFFT | Utilizar un solo hilo de procesamiento. |
 
 ## 3.3 Estadísticas descriptivas
 
@@ -359,24 +361,24 @@ ggsave("resultados/acuerdo.png", width = 8, height = 4, dpi = 300)
 
 La comparación por columna mostró una elevada concordancia entre MAFFT y Clustal Omega. De las 264 columnas analizadas, únicamente la columna 95 presentó un acuerdo inferior al umbral de 0.5, con un valor de 0.429. Esta columna corresponde al residuo 92 de la secuencia humana de referencia. El resultado indica que esa posición se alineó de manera diferente entre ambos algoritmos, aunque no permite determinar por sí solo cuál alineamiento es biológicamente más correcto.
 
-# La coincidencia general entre los algoritmos respalda la consistencia de los resultados. No obstante, el hecho de que dos programas coincidan no demuestra necesariamente que todas las correspondencias entre residuos sean biológicamente correctas.
+La coincidencia general entre los algoritmos respalda la consistencia de los resultados. No obstante, el hecho de que dos programas coincidan no demuestra necesariamente que todas las correspondencias entre residuos sean biológicamente correctas.
 
 ## 4.2 Alineamiento intraespecífico humano
 
 **Características de ambos alineamientos intraespecie de *Homo sapiens***
 
-| Característica            | Clustal Omega |  MAFFT  |
-|:--------------------------|:-------------:|:-------:|
-| Número de secuencias      |       3       |    3    |
-| Longitud del alineamiento |      253      |   253   |
-| Total de residuos         |      759      |   759   |
-| Longitud mínima           |      253      |   253   |
-| Longitud máxima           |      253      |   253   |
-| Longitud promedio         |      253      |   253   |
-| Gaps                      |      222      |   222   |
-| Identidad promedio        |    99.06 %    | 99.06 % |
+| Característica                         | Clustal Omega |  MAFFT  |
+|:---------------------------------------|:-------------:|:-------:|
+| Número de secuencias                   |       3       |    3    |
+| Longitud del alineamiento              |      253      |   253   |
+| Total de posiciones en el alineamiento |      759      |   759   |
+| Longitud mínima                        |      253      |   253   |
+| Longitud máxima                        |      253      |   253   |
+| Longitud promedio                      |      253      |   253   |
+| Gaps                                   |      222      |   222   |
+| Identidad promedio                     |    99.06 %    | 99.06 % |
 
-Existe similitud en las secuencias del 99%, la variación proteica es muy baja, por lo que concuerda con que las proteinas priónicas no cambian mucho entre individuos de una misma especie, aunque los datos analizados fueron muy pocos para llegar a una conclusión que cambie lo conocido o lo asegure completamente, estos tres solo demuestran lo que se conoce en la literatura. Además, el hecho de que estas coincidieran, no significa que puedan haber mutaciones puntuales que les generen cambios aún intraespecie.
+La identidad del 99.06 % entre los registros humanos indica una variación muy baja, lo cual concuerda con la elevada conservación de PrP descrita en la literatura. No obstante, el número de secuencias analizadas es demasiado reducido para generalizar, de modo que estos resultados ilustran un patrón ya conocido en lugar de aportar evidencia nueva. Tampoco puede descartarse la existencia de mutaciones puntuales dentro de la especie que no están representadas en este conjunto.
 
 ![Alineamiento intraespecífico de PrP de *Homo sapiens*](figuras/clustalo_svg_human.svg){#fig-clustalo}
 
@@ -405,50 +407,39 @@ Existe similitud en las secuencias del 99%, la variación proteica es muy baja, 
 
 ## 4.4 Alineamiento interespecífico
 
-Este alineamiento fue el más informativo de los tres, ya que teníamos variación en la especie y en el estado de salud (una de las referencias de humano era no patógena, lo que nos da una referencia sana).
-
-A continuación se muestra la visualización de las posiciones \~ 90-250 con la herramienta Jalview. Se seleccionaron estas posiciones ya que es el rango donde la secuencia está completa para todas nuestras proteínas alineadas. Para el resto de los 264 aminoácidos que tiene la proteína, solamente las secuencias de *Bos taurus* y una de *Homo sapiens* están completas, y analizar gaps provocados por detalles técnicos no es útil para nuestro objetivo.
+Este alineamiento fue el más informativo de los tres, ya que utilizamos todas las secuencias y existía más variación dada la diferencia de especies. A continuación se muestra la visualización de las posiciones \~ 90-250 con la herramienta Jalview. Se seleccionaron estas posiciones ya que es el rango donde la secuencia está completa para todas nuestras proteínas alineadas. Para el resto de los 264 aminoácidos que tiene la proteína, solamente las secuencias de *Bos taurus* y una de *Homo sapiens* están completas, y analizar gaps provocados por detalles técnicos no es útil para nuestro objetivo.
 
 ![Visualización en Jalview del alineamiento interespecífico de PrP entre *Homo sapiens* con *Bos taurus,* coloreado por porcentaje de identidad entre las secuencias.](figuras/clustal_svg_selection.svg)
 
-Como se puede observar en esta selección del alineamiento original (con fines de ampliar la imagen), cerca de la posición 30 (que en la original es \~90), existe un fragmento de 8 aminoácidos que no está presente el las últimas tres secuencias (que son las de humano).
+Como se puede observar en esta selección del alineamiento original (con fines de ampliar la imagen), cerca de la posición 30 (que en la original es \~90), existe un fragmento de 8 aminoácidos que no está presente en las últimas tres secuencias (que son las de humano).
 
-Otra resultado observable y presente en todas las secuencias de cada especie son diferencias puntuales, las cuales obtuvimos con el código del archivo ***scripts/06_diferencias.***
+Otro resultado observable y presente en todas las secuencias de cada especie son diferencias puntuales, las cuales obtuvimos con el código del archivo ***scripts/06_diferencias.***
 
 ```{r}
+#| label: tbl-diferencias-script
+#| tbl-cap: "Diferencias detectadas por el script."
 source("scripts/06_diferencias.R")
-diferencias
+knitr::kable(diferencias)
 ```
 
 Las diferencias encontradas inicialmente fueron filtradas revisando el color de su columna en Jalview; cuando observamos un color claro, revisamos si hubo un cambio conservado entre las secuencias de humanos y vacas (es decir, solo presente en humanos y en vacas). A continuación están los cambios puntuales filtrados:
 
-+----------+----------+
-| Bovino   | Humano   |
-+==========+==========+
-| G108     | S97      |
-+----------+----------+
-| V123     | M112     |
-+----------+----------+
-| L149     | I138     |
-+----------+----------+
-| V177     | M166     |
-+----------+----------+
-| Q179     | E168     |
-+----------+----------+
-| V195     | I184     |
-+----------+----------+
-| E197     | Q186     |
-+----------+----------+
-| I214     | V203     |
-+----------+----------+
-| Q230     | E219     |
-+----------+----------+
-| A241     | S230     |
-+----------+----------+
+| Bovino | Humano |
+|--------|--------|
+| G108   | S97    |
+| V123   | M112   |
+| L149   | I138   |
+| V177   | M166   |
+| Q179   | E168   |
+| V195   | I184   |
+| E197   | Q186   |
+| I214   | V203   |
+| Q230   | E219   |
+| A241   | S230   |
 
 : Diferencias de aminoácidos entre las secuencias de referencia de *Bos taurus* (P10279) y *Homo sapiens* (NP_000302.1). Las posiciones se indican en la numeración propia de cada especie. {#tbl-diferencias}
 
-La tabla contiene el aminoácido y la posición donde hubo cambios consistentes entre todas las secuencias de vaca y humano. Hay un desface de dos posiciones porque la secuencia de humano comienza dos aminoácidos después que la de vaca.
+La tabla contiene el aminoácido y la posición donde hubo cambios consistentes entre todas las secuencias de vaca y humano. El desface de once posiciones entre ambas numeraciones se debe a que la secuencia bovina es más larga, principalmente por la octarrepetición adicional que presenta respecto a la humana.
 
 ```{r}
 #| label: tbl-identidad-especies
@@ -472,7 +463,7 @@ Estos resultados muestran que, en los registros analizados, la variación entre 
 
 Los porcentajes fueron calculados considerando únicamente las posiciones con residuos en ambas secuencias. Por lo tanto, deben interpretarse tomando en cuenta las diferencias de longitud y cobertura de los registros humanos.
 
-## 4.6 Verificación de resultados
+## 4.5 Verificación de resultados
 
 Para comprobar la consistencia de los resultados, se verificó manualmente el número total de residuos:
 
@@ -485,6 +476,8 @@ Total de las secuencias: 1056 + 537 = 1593
 Este valor coincide con las estadísticas generadas por Easel y SeqKit.
 
 También se verificó que la longitud de los alineamientos fuera igual a la longitud original de las proteínas, lo que concuerda con la ausencia de gaps.
+
+## 
 
 # 5. Discusión
 
@@ -500,35 +493,24 @@ En el caso humano, las diferencias de longitud entre los registros deben conside
 
 Al integrar las secuencias de humanos y bovinos, la identidad promedio del conjunto descendió aproximadamente al 95 %. Este resultado es compatible con la existencia de diferencias entre las secuencias de ambas especies, aunque también demuestra que mantienen una elevada conservación. Lo anterior coincide con la bibliografía, donde se menciona que es una proteína altamente conservada en mamíferos, lo que nos inclina a pensar en una (o varias) funciones importantes para el individuo, como la ya comprobada función de mielinización.
 
-De forma más específica, nuestro resultado 8 aminoácidos presentes en vacas que en humanos no se observan va acorde a la literatura y se debe a divergencias evolutivas entre especies ya que las proteínas son homólogas: los humanos carecen de esta *octarrepetición* que las vacas sí poseen. Sin embargo, el análisis realizado no permite establecer directamente si estas diferencias afectan el plegamiento de la proteína o la susceptibilidad a las enfermedades priónicas.
+La ausencia de ocho aminoácidos en las secuencias humanas corresponde a una octarrepetición adicional presente en Bos taurus, que cuenta con seis copias del motivo frente a las cinco de la secuencia humana de referencia. Se trata de una diferencia de longitud bien documentada entre ambas especies y explica la única columna del alineamiento donde los dos algoritmos no coincidieron.
 
 Las diferencias puntuales filtradas que se encontraron en este trabajo se ordenan a continuación, junto a 3 columnas más que describen la región estructural donde se encuentran en la proteína y si se ha descrito o asociado en la literatura:
 
-+---------+---------+-------------------------------+--------------------------------------------------------------------------------------------------------+--------------------------------------------+
-| Bovino  | Humano  | Región estructural            | Relevancia reportada                                                                                   | Referencia                                 |
-+=========+=========+===============================+========================================================================================================+============================================+
-| G108    | S97     | Extremo N-terminal flexible   | No localizada en la literatura consultada                                                              | —                                          |
-+---------+---------+-------------------------------+--------------------------------------------------------------------------------------------------------+--------------------------------------------+
-| V123    | M112    | Región hidrofóbica conservada | No localizada en la literatura consultada                                                              | —                                          |
-+---------+---------+-------------------------------+--------------------------------------------------------------------------------------------------------+--------------------------------------------+
-| L149    | I138    | Hoja β1 y hélice A            | No localizada en la literatura consultada                                                              | —                                          |
-+---------+---------+-------------------------------+--------------------------------------------------------------------------------------------------------+--------------------------------------------+
-| V177    | M166    | Asa β2-α2                     | Met166 limita la propagación de la mayoría de las cepas priónicas en el contexto humano                | Espinosa et al., 2021; Kurt et al., 2015   |
-+---------+---------+-------------------------------+--------------------------------------------------------------------------------------------------------+--------------------------------------------+
-| Q179    | E168    | Asa β2-α2                     | Glu168 limita la propagación de cepas priónicas y forma parte del epítopo de unión a la proteína X     | Espinosa et al., 2021; Kaneko et al., 1997 |
-+---------+---------+-------------------------------+--------------------------------------------------------------------------------------------------------+--------------------------------------------+
-| V195    | I184    | Hélice B                      | Integra el epítopo C-terminal que modula la transmisión de priones bovinos a humanos                   | Scott et al., 1997                         |
-+---------+---------+-------------------------------+--------------------------------------------------------------------------------------------------------+--------------------------------------------+
-| E197    | Q186    | Hélice B                      | Integra el mismo epítopo C-terminal                                                                    | Scott et al., 1997                         |
-+---------+---------+-------------------------------+--------------------------------------------------------------------------------------------------------+--------------------------------------------+
-| I214    | V203    | Hélice C                      | Integra el epítopo C-terminal; además, la variante humana V203I se asocia a Creutzfeldt-Jakob genética | Scott et al., 1997; Peoc'h et al., 2000    |
-+---------+---------+-------------------------------+--------------------------------------------------------------------------------------------------------+--------------------------------------------+
-| Q230    | E219    | Hélice C                      | Glu219 forma parte del epítopo discontinuo de unión a la proteína X                                    | Kaneko et al., 1997                        |
-+---------+---------+-------------------------------+--------------------------------------------------------------------------------------------------------+--------------------------------------------+
-| A241    | S230    | Extremo C-terminal            | No localizada en la literatura consultada                                                              | —                                          |
-+---------+---------+-------------------------------+--------------------------------------------------------------------------------------------------------+--------------------------------------------+
+| Bovino | Humano | Región estructural | Relevancia reportada | Referencia |
+|----|----|----|----|----|
+| G108 | S97 | Extremo N-terminal flexible | No localizada en la literatura consultada | — |
+| V123 | M112 | Región hidrofóbica conservada | No localizada en la literatura consultada | — |
+| L149 | I138 | Hoja β1 y hélice A | No localizada en la literatura consultada | — |
+| V177 | M166 | Asa β2-α2 | Met166 limita la propagación de la mayoría de las cepas priónicas en el contexto humano | Espinosa et al., 2021; Kurt et al., 2015 |
+| Q179 | E168 | Asa β2-α2 | Glu168 limita la propagación de cepas priónicas y forma parte del epítopo de unión a la proteína X | Espinosa et al., 2021; Kaneko et al., 1997 |
+| V195 | I184 | Hélice B | Integra el epítopo C-terminal que modula la transmisión de priones bovinos a humanos | Scott et al., 1997 |
+| E197 | Q186 | Hélice B | Integra el mismo epítopo C-terminal | Scott et al., 1997 |
+| I214 | V203 | Hélice C | Integra el epítopo C-terminal; además, la variante humana V203I se asocia a Creutzfeldt-Jakob genética | Scott et al., 1997; Peoc'h et al., 2000 |
+| Q230 | E219 | Hélice C | Glu219 forma parte del epítopo discontinuo de unión a la proteína X | Kaneko et al., 1997 |
+| A241 | S230 | Extremo C-terminal | No localizada en la literatura consultada | — |
 
-: Diferencias de aminoácidos entre las secuencias de referencia de *Bos taurus* (P10279) y *Homo sapiens* (NP_000302.1). Las posiciones se indican en la numeración propia de cada especie. {#tbl-diferencias}
+: Diferencias de aminoácidos entre las secuencias de referencia de *Bos taurus* (P10279) y *Homo sapiens* (NP_000302.1). Las posiciones se indican en la numeración propia de cada especie. {#tbl-diferencias - anotada}
 
 ## 5.3. Limitaciones
 
@@ -566,21 +548,29 @@ El estudio permite describir diferencias en las secuencias de aminoácidos, pero
 
 ## ¿El resultado principal contesta la pregunta del criterio 1?
 
-Sí, parcialmente. Los alineamientos permitieron determinar que no se detectaron diferencias de aminoácidos entre los cuatro registros de PRNP de *Bos taurus* analizados.
-
-Sin embargo, para responder completamente la pregunta de investigación, es necesario integrar este resultado con los análisis intraespecíficos de *Homo sapiens* y los interespecíficos entre humanos y bovinos.
-
 # 7. Referencias
 
--   Sievers, F., Wilm, A., Dineen, D., Gibson, T. J., Karplus, K., Li, W., Lopez, R., McWilliam, H., Remmert, M., Söding, J., Thompson, J. D., & Higgins, D. G. (2011). Fast, scalable generation of high-quality protein multiple sequence alignments using Clustal Omega. *Molecular Systems Biology*, 7, 539. <https://doi.org/10.1038/msb.2011.75>
-
--   Katoh, K., & Standley, D. M. (2013). MAFFT multiple sequence alignment software version 7: improvements in performance and usability. *Molecular Biology and Evolution*, 30(4), 772–780. <https://doi.org/10.1093/molbev/mst010>
+-   Badiola, J. J., & García, A. O. (2022). *Encefalopatía espongiforme bovina*. Manual de Veterinaria de MSD. <https://www.msdvetmanual.com/es/sistema-nervioso/encefalopatia-espongiforme-bovina/encefalopatia-espongiforme-bovina>
 
 -   Colby, D. W., & Prusiner, S. B. (2011). Prions. *Cold Spring Harbor Perspectives in Biology*, 3(1), a006833. <https://doi.org/10.1101/cshperspect.a006833>
 
--   Badiola, J. J., & Garcia, A. O. (2022, December). *Encefalopatía espongiforme bovina*. Manual de Veterinaria de MSD. https://www.msdvetmanual.com/es/sistema-nervioso/encefalopat%C3%ADa-espongiforme-bovina/encefalopat%C3%ADa-espongiforme-bovina
+-   Espinosa, J. C., Marín-Moreno, A., Aguilar-Calvo, P., & Torres, J. M. (2021). Met166-Glu168 residues in human PrP β2-α2 loop account for evolutionary resistance to prion infection. *Neuropathology and Applied Neurobiology*, 47(4), 506–518. <https://doi.org/10.1111/nan.12676>
 
--   Wulf, M.-A., Senatore, A., & Aguzzi, A. (2017). The biological function of the cellular prion protein: An update. *BMC Biology*, *15*(1). https://doi.org/10.1186/s12915-017-0375-5
+-   Kaneko, K., Zulianello, L., Scott, M., Cooper, C. M., Wallace, A. C., James, T. L., Cohen, F. E., & Prusiner, S. B. (1997). Evidence for protein X binding to a discontinuous epitope on the cellular prion protein during scrapie prion propagation. *Proceedings of the National Academy of Sciences*, 94(19), 10069–10074. <https://doi.org/10.1073/pnas.94.19.10069>
+
+-   Katoh, K., & Standley, D. M. (2013). MAFFT multiple sequence alignment software version 7: improvements in performance and usability. *Molecular Biology and Evolution*, 30(4), 772–780. <https://doi.org/10.1093/molbev/mst010>
+
+-   Kurt, T. D., Jiang, L., Fernández-Borges, N., Bett, C., Liu, J., Yang, T., Spraker, T. R., Castilla, J., Eisenberg, D., Kong, Q., & Sigurdson, C. J. (2015). Human prion protein sequence elements impede cross-species chronic wasting disease transmission. *Journal of Clinical Investigation*, 125(4), 1485–1496. <https://doi.org/10.1172/JCI79408>
+
+-   Peoc'h, K., Manivet, P., Beaudry, P., Attane, F., Besson, G., Hannequin, D., Delasnerie-Lauprêtre, N., & Laplanche, J.-L. (2000). Identification of three novel mutations (E196K, V203I, E211Q) in the prion protein gene (PRNP) in inherited prion diseases with Creutzfeldt-Jakob disease phenotype. *Human Mutation*, 15(5), 482. <https://doi.org/10.1002/(SICI)1098-1004(200005)15:5%3C482::AID-HUMU12%3E3.0.CO;2-1>
+
+-   Sampedro-Torres-Quevedo, C., Eraña, H., Charco, J. M., Díaz-Domínguez, C. M., San-Juan-Ansoleaga, M., Fernández-Muñoz, E., et al. (2025). A comprehensive phylogeny of mammalian PRNP gene reveals no influence of prion misfolding propensity on the evolution of this gene. *PLoS Pathogens*, 21(6), e1013257. <https://doi.org/10.1371/journal.ppat.1013257>
+
+-   Scott, M. R., Safar, J., Telling, G., Nguyen, O., Groth, D., Torchia, M., Koehler, R., Tremblay, P., Walther, D., Cohen, F. E., DeArmond, S. J., & Prusiner, S. B. (1997). Identification of a prion protein epitope modulating transmission of bovine spongiform encephalopathy prions to transgenic mice. *Proceedings of the National Academy of Sciences*, 94(26), 14279–14284. <https://doi.org/10.1073/pnas.94.26.14279>
+
+-   Sievers, F., Wilm, A., Dineen, D., Gibson, T. J., Karplus, K., Li, W., Lopez, R., McWilliam, H., Remmert, M., Söding, J., Thompson, J. D., & Higgins, D. G. (2011). Fast, scalable generation of high-quality protein multiple sequence alignments using Clustal Omega. *Molecular Systems Biology*, 7, 539. <https://doi.org/10.1038/msb.2011.75>
+
+-   Wulf, M.-A., Senatore, A., & Aguzzi, A. (2017). The biological function of the cellular prion protein: An update. *BMC Biology*, 15(1), 34. <https://doi.org/10.1186/s12915-017-0375-5>
 
 # 8. Reproducibilidad
 
