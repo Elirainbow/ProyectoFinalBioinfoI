@@ -1,11 +1,25 @@
-##prearar entorno
+# ============================================================
+# 05_visualizacion.R
+# Proyecto final de Bioinformática I
+# Análisis intra e interespecífico de PRNP
+# Homo sapiens y Bos taurus
+#
+# Ejecución desde la raíz del repositorio:
+# Rscript scripts/05_visualizacion.R
+# ============================================================
+
+
+# 1. Preparar el entorno --------------------------------------
+
 library(ggplot2)
 library(dplyr)
 
 dir.create("tablas", showWarnings = FALSE)
 dir.create("figuras", showWarnings = FALSE)
 
-##Tabla de resultados
+
+# 2. Tabla general de estadísticas ----------------------------
+
 estadisticas <- data.frame(
   comparacion = c(
     "Humanos-humanos",
@@ -19,7 +33,7 @@ estadisticas <- data.frame(
   concordancia = c(100, 100, 99.5)
 )
 
-estadisticas
+print(estadisticas)
 
 write.table(
   estadisticas,
@@ -29,54 +43,15 @@ write.table(
   quote = FALSE
 )
 
-##Grafica de identidad
-p_identidad <- ggplot(
-  estadisticas,
-  aes(
-    x = comparacion,
-    y = identidad,
-    fill = comparacion
-  )
-) +
-  geom_col(width = 0.65) +
-  geom_text(
-    aes(label = paste0(identidad, "%")),
-    vjust = -0.5
-  ) +
-  scale_fill_manual(
-    values = c(
-      "Humanos-humanos" = "#4682B4",
-      "Bovinos-bovinos" = "#32936F",
-      "Conjunto completo" = "#E09F3E"
-    )
-  ) +
-  scale_y_continuous(limits = c(0, 110)) +
-  labs(
-    title = "Identidad promedio de las secuencias de PRNP",
-    x = "Grupo de comparación",
-    y = "Identidad (%)"
-  ) +
-  theme_minimal() +
-  theme(legend.position = "none")
 
-p_identidad
-
-ggsave(
-  "figuras/identidad_promedio.png",
-  plot = p_identidad,
-  width = 8,
-  height = 5,
-  dpi = 300
-)
-
-# Importación de la tabla de concordancia
+# 3. Importar los resultados de concordancia ------------------
 
 acuerdo <- read.delim(
   "resultados/acuerdo.tsv",
   na.strings = c("NA", "")
 )
 
-# Validación de los datos
+# Validar los datos
 
 stopifnot(
   nrow(acuerdo) == 264,
@@ -86,15 +61,24 @@ stopifnot(
       na.rm = TRUE)
 )
 
-# Selección de columnas con baja concordancia
+# Identificar columnas con concordancia menor al 50 %
 
 desacuerdo <- acuerdo |>
   filter(acuerdo < 0.5)
+
+print(desacuerdo)
+
+
+# 4. Gráfica de concordancia entre algoritmos -----------------
+
 p_acuerdo <- ggplot(
   acuerdo,
   aes(x = columna, y = acuerdo)
 ) +
-  geom_line(color = "steelblue") +
+  geom_line(
+    color = "steelblue",
+    linewidth = 0.7
+  ) +
   geom_hline(
     yintercept = 0.5,
     linetype = "dashed",
@@ -105,15 +89,26 @@ p_acuerdo <- ggplot(
     color = "red",
     size = 3
   ) +
+  geom_text(
+    data = desacuerdo,
+    aes(label = columna),
+    vjust = -1,
+    color = "red"
+  ) +
+  scale_y_continuous(
+    limits = c(0, 1.05),
+    breaks = seq(0, 1, 0.25)
+  ) +
   labs(
     title = "Concordancia entre MAFFT y Clustal Omega",
     subtitle = "Alineamiento de siete registros de PRNP",
     x = "Columna del alineamiento",
-    y = "Proporción de pares concordantes"
+    y = "Proporción de pares concordantes",
+    caption = "En rojo: columnas con concordancia inferior al 50 %."
   ) +
   theme_minimal()
 
-p_acuerdo
+print(p_acuerdo)
 
 ggsave(
   "figuras/concordancia.png",
@@ -123,12 +118,94 @@ ggsave(
   dpi = 300
 )
 
-##Crear una función de identidad
+
+# 5. Importar el alineamiento FASTA ---------------------------
+
+leer_fasta <- function(archivo) {
+  
+  lineas <- readLines(archivo)
+  lineas <- trimws(lineas)
+  
+  # Eliminar líneas vacías
+  lineas <- lineas[nzchar(lineas)]
+  
+  # Localizar los encabezados
+  encabezados <- which(startsWith(lineas, ">"))
+  
+  stopifnot(
+    length(encabezados) > 0,
+    encabezados[1] == 1
+  )
+  
+  # Identificar el final de cada secuencia
+  finales <- c(
+    encabezados[-1] - 1,
+    length(lineas)
+  )
+  
+  # Unir las líneas de cada secuencia
+  secuencias <- vapply(
+    seq_along(encabezados),
+    function(i) {
+      
+      if (finales[i] <= encabezados[i]) {
+        stop("Se encontró una secuencia vacía.")
+      }
+      
+      paste0(
+        lineas[(encabezados[i] + 1):finales[i]],
+        collapse = ""
+      )
+    },
+    character(1)
+  )
+  
+  # Extraer los identificadores
+  ids <- sub("^>", "", lineas[encabezados])
+  ids <- sub("[[:space:]].*$", "", ids)
+  
+  # Simplificar los identificadores de UniProt y PDB
+  ids <- sub(
+    "^(sp|tr|pdb)\\|([^|]+)\\|.*$",
+    "\\2",
+    ids
+  )
+  
+  secuencias <- toupper(secuencias)
+  names(secuencias) <- ids
+  
+  return(secuencias)
+}
+
+
+# Importar el alineamiento de humanos y bovinos
+
+secuencias <- leer_fasta(
+  "alineamientos/todas_clustalo.fasta"
+)
+
+# Validar el alineamiento
+
+stopifnot(
+  length(secuencias) == 7,
+  !anyDuplicated(names(secuencias)),
+  all(nchar(secuencias) == 264)
+)
+
+print(names(secuencias))
+print(nchar(secuencias))
+
+
+# 6. Función para calcular identidad --------------------------
+
 calcular_identidad <- function(seq1, seq2) {
   
   a <- strsplit(seq1, "")[[1]]
   b <- strsplit(seq2, "")[[1]]
   
+  stopifnot(length(a) == length(b))
+  
+  # Excluir posiciones con gaps en cualquiera de las secuencias
   comparables <- !(a %in% c("-", ".")) &
     !(b %in% c("-", "."))
   
@@ -136,11 +213,32 @@ calcular_identidad <- function(seq1, seq2) {
     return(NA_real_)
   }
   
-  sum(a[comparables] == b[comparables]) /
-    sum(comparables) * 100
+  identidad <- sum(
+    a[comparables] == b[comparables]
+  ) / sum(comparables) * 100
+  
+  return(identidad)
 }
 
-##Construir la matriz
+
+# 7. Función para contar posiciones comparables ---------------
+
+contar_comparables <- function(seq1, seq2) {
+  
+  a <- strsplit(seq1, "")[[1]]
+  b <- strsplit(seq2, "")[[1]]
+  
+  stopifnot(length(a) == length(b))
+  
+  sum(
+    !(a %in% c("-", ".")) &
+      !(b %in% c("-", "."))
+  )
+}
+
+
+# 8. Construir la matriz de identidad -------------------------
+
 n <- length(secuencias)
 
 matriz <- matrix(
@@ -154,17 +252,17 @@ matriz <- matrix(
 )
 
 for (i in seq_len(n)) {
+  
   for (j in seq_len(n)) {
     
     matriz[i, j] <- calcular_identidad(
       secuencias[i],
       secuencias[j]
     )
-    
   }
 }
 
-round(matriz, 2)
+print(round(matriz, 2))
 
 write.table(
   round(matriz, 2),
@@ -174,9 +272,11 @@ write.table(
   col.names = NA
 )
 
-##Mapa de calor
+
+# 9. Construir un mapa de calor ------------------------------
+
 identidad_larga <- as.data.frame(
-as.table(matriz)
+  as.table(matriz)
 )
 
 colnames(identidad_larga) <- c(
@@ -195,8 +295,8 @@ p_matriz <- ggplot(
 ) +
   geom_tile(color = "white") +
   geom_text(
-    aes(label = round(identidad, 1)),
-    size = 3
+    aes(label = sprintf("%.1f", identidad)),
+    size = 3.5
   ) +
   scale_fill_gradient(
     low = "#F7E7C6",
@@ -205,20 +305,23 @@ p_matriz <- ggplot(
   ) +
   coord_equal() +
   labs(
-    title = "Matriz de identidad de PRNP",
+    title = "Matriz de identidad de las secuencias de PRNP",
+    subtitle = "Comparación intra e interespecífica",
     x = "Secuencia",
     y = "Secuencia",
-    fill = "Identidad (%)"
+    fill = "Identidad (%)",
+    caption = "Se excluyeron las posiciones con gaps."
   ) +
   theme_minimal() +
   theme(
     axis.text.x = element_text(
       angle = 45,
       hjust = 1
-    )
+    ),
+    panel.grid = element_blank()
   )
 
-p_matriz
+print(p_matriz)
 
 ggsave(
   "figuras/matriz_identidad.png",
@@ -228,7 +331,9 @@ ggsave(
   dpi = 300
 )
 
-#Matriz de identidad por especie
+
+# 10. Identificar la especie de cada secuencia ----------------
+
 especies <- c(
   "A6YK35" = "Bovino",
   "P10279" = "Bovino",
@@ -238,6 +343,15 @@ especies <- c(
   "NP_000302.1" = "Humano",
   "3HEQ" = "Humano"
 )
+
+# Comprobar que todas las secuencias estén clasificadas
+
+stopifnot(
+  all(names(secuencias) %in% names(especies))
+)
+
+
+# 11. Obtener las comparaciones únicas ------------------------
 
 pares <- which(
   upper.tri(matriz),
@@ -256,6 +370,7 @@ comparaciones <- comparaciones |>
     especie2 = unname(especies[secuencia2]),
     
     grupo = case_when(
+      
       especie1 == "Bovino" &
         especie2 == "Bovino" ~ "Bovinos-bovinos",
       
@@ -266,17 +381,8 @@ comparaciones <- comparaciones |>
     )
   )
 
-#documentar cantidad de posiciones
-contar_comparables <- function(seq1, seq2) {
-  
-  a <- strsplit(seq1, "")[[1]]
-  b <- strsplit(seq2, "")[[1]]
-  
-  sum(
-    !(a %in% c("-", ".")) &
-      !(b %in% c("-", "."))
-  )
-}
+
+# Añadir el número de posiciones comparables
 
 comparaciones$posiciones_comparables <- mapply(
   contar_comparables,
@@ -284,26 +390,7 @@ comparaciones$posiciones_comparables <- mapply(
   secuencias[comparaciones$secuencia2]
 )
 
-resumen <- comparaciones |>
-  group_by(grupo) |>
-  summarise(
-    numero_pares = n(),
-    identidad_promedio = mean(
-      identidad,
-      na.rm = TRUE
-    ),
-    identidad_minima = min(
-      identidad,
-      na.rm = TRUE
-    ),
-    identidad_maxima = max(
-      identidad,
-      na.rm = TRUE
-    ),
-    .groups = "drop"
-  )
-
-resumen
+print(comparaciones)
 
 write.table(
   comparaciones,
@@ -313,6 +400,46 @@ write.table(
   quote = FALSE
 )
 
+
+# 12. Resumir la identidad por grupo --------------------------
+
+resumen <- comparaciones |>
+  group_by(grupo) |>
+  summarise(
+    numero_pares = n(),
+    
+    identidad_promedio = mean(
+      identidad,
+      na.rm = TRUE
+    ),
+    
+    identidad_minima = min(
+      identidad,
+      na.rm = TRUE
+    ),
+    
+    identidad_maxima = max(
+      identidad,
+      na.rm = TRUE
+    ),
+    
+    .groups = "drop"
+  )
+
+resumen$grupo <- factor(
+  resumen$grupo,
+  levels = c(
+    "Humanos-humanos",
+    "Bovinos-bovinos",
+    "Humanos-bovinos"
+  )
+)
+
+resumen <- resumen |>
+  arrange(grupo)
+
+print(resumen)
+
 write.table(
   resumen,
   "tablas/identidad_por_especie.tsv",
@@ -320,3 +447,64 @@ write.table(
   row.names = FALSE,
   quote = FALSE
 )
+
+
+# 13. Gráfica de identidad por grupo --------------------------
+
+p_identidad <- ggplot(
+  resumen,
+  aes(
+    x = grupo,
+    y = identidad_promedio,
+    fill = grupo
+  )
+) +
+  geom_col(width = 0.65) +
+  geom_text(
+    aes(
+      label = sprintf(
+        "%.2f%%",
+        identidad_promedio
+      )
+    ),
+    vjust = -0.5,
+    size = 4
+  ) +
+  scale_fill_manual(
+    values = c(
+      "Humanos-humanos" = "#4682B4",
+      "Bovinos-bovinos" = "#32936F",
+      "Humanos-bovinos" = "#E09F3E"
+    )
+  ) +
+  scale_y_continuous(
+    limits = c(0, 110),
+    breaks = seq(0, 100, 20)
+  ) +
+  labs(
+    title = "Identidad promedio de las secuencias de PRNP",
+    subtitle = "Comparación intra e interespecífica",
+    x = "Grupo de comparación",
+    y = "Identidad promedio (%)",
+    caption = "Identidad calculada entre pares, excluyendo gaps."
+  ) +
+  theme_minimal() +
+  theme(
+    legend.position = "none",
+    panel.grid.major.x = element_blank()
+  )
+
+print(p_identidad)
+
+ggsave(
+  "figuras/identidad_promedio.png",
+  plot = p_identidad,
+  width = 8,
+  height = 5,
+  dpi = 300
+)
+
+
+# 14. Finalización --------------------------------------------
+
+message("Análisis y visualización finalizados correctamente.")
