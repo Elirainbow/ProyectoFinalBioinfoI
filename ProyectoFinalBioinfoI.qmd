@@ -138,15 +138,11 @@ Se realizó un alineamiento múltiple de las secuencias completas, debido a que 
 
 Los parámetros utilizados fueron:
 
-+------------------------------+---------------------------------------------------------+
-| Parámetro                    | Justificación                                           |
-+==============================+=========================================================+
-| `--outfmt=clu`               | Obtener el resultado en formato CLUSTAL.                |
-+------------------------------+---------------------------------------------------------+
-| `--maxiterate 1000`          | Permitir hasta 1000 iteraciones de refinamiento.        |
-+------------------------------+---------------------------------------------------------+
+| Parámetro | Justificación |
+|----|----|
+| `--outfmt=clu` | Obtener el resultado en formato CLUSTAL. |
+| `--maxiterate 1000` | Permitir hasta 1000 iteraciones de refinamiento. |
 | `--threads=1` / `--thread 1` | Limitar el consumo de recursos del servidor compartido. |
-+------------------------------+---------------------------------------------------------+
 
 También utilizamos las herramientas SeqKit y Easel para obtener estadísticas descriptivas y T-Coffee para cuantificar el acuerdo entre ambos alineamientos.
 
@@ -352,7 +348,7 @@ Discutan las limitaciones del análisis y qué harían después.
 
 Si sus datos o su método vienen de un artículo, comparen su resultado con el de ese artículo.
 
-----------------------------------------------------
+------------------------------------------------------------------------
 
 Los alineamientos muestran una conservación completa de la secuencia proteica en los registros analizados de *Bos taurus*.
 
