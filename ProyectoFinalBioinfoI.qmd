@@ -23,7 +23,7 @@ editor: visual
 
 # Abstract:
 
-# Resumen
+<!-- # Resumen -->
 
 La proteína priónica PrP, codificada por el gen PRNP, presenta una elevada conservación entre mamíferos. El objetivo de este trabajo fue comparar intra e interespecíficamente las secuencias proteicas de *Bos taurus* y *Homo sapiens*. Se analizaron siete registros obtenidos de NCBI RefSeq, UniProt y Protein Data Bank: cuatro bovinos y tres humanos.
 
